@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Revival Project by Val — Fan Translations &amp; Preservation Mods</title>
+<meta name="description" content="Unofficial fan translations and quality-of-life mods that bring overlooked games back to life. Free xdelta patches only — no ROMs." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=VT323&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#050a14; --bg2:#081426; --panel:#0f2036; --panel2:#0b1a2e;
+    --line:#2a4a68; --line-soft:#1e3a56;
+    --gold:#8fc7e8; --gold-bright:#bfe6fb; --gold-dim:#3a6a8f;
+    --sage:#3f83b5; --sage-deep:#a8d8f0; --sage-tint:#10273f;
+    --sky:#7cc7e8; --sky-deep:#bfe6fb; --sky-tint:#122c47;
+    --peach:#6aa8cc; --peach-deep:#a8d8f0; --peach-tint:#10273f;
+    --pink:#7cc7e8; --pink-deep:#9fdcff; --pink-tint:#122c47;
+    --ink:#eaf4fc; --ink-soft:#c3d9ea; --muted:#8fb0c9;
+    --ready:#67c8b8; --testing:#e0be7a; --progress:#a8d8f0;
+    --frame:#2f6f9e;
+    --pix-shadow:6px 6px 0 rgba(56,130,180,.35);
+    --pix-shadow-soft:4px 4px 0 rgba(30,80,130,.5);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background-color:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif; font-size:16px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background-image:
+      radial-gradient(1100px 560px at 50% -200px, rgba(88,170,220,.3), transparent 65%),
+      radial-gradient(760px 460px at 92% 18%, rgba(70,140,200,.18), transparent 62%),
+      radial-gradient(820px 520px at 4% 42%, rgba(56,130,180,.16), transparent 62%),
+      repeating-conic-gradient(rgba(125,199,232,.045) 0% 25%, transparent 0% 50%),
+      linear-gradient(180deg,#04070f 0%,#081426 34%,#0d2440 68%,#060d1a 100%);
+    background-size:auto,auto,auto,16px 16px,auto;
+    background-attachment:fixed;
+  }
+  ::selection{background:rgba(125,199,232,.4)}
+  a{color:var(--gold-bright)}
+  button{font:inherit; cursor:pointer; min-height:40px}
+  button:focus-visible,a:focus-visible{outline:3px dashed var(--gold); outline-offset:3px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .display{font-family:"Pixelify Sans",sans-serif}
+  .pix{font-family:"VT323",monospace}
+  img,svg{image-rendering:pixelated}
+
+  /* ---------- nav : RPG window bar ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(6,13,24,.92); backdrop-filter:blur(8px);
+    border-bottom:3px solid var(--frame);
+    box-shadow:0 4px 0 rgba(56,130,180,.3);
+  }
+  .nav-in{display:flex; align-items:center; gap:18px; padding:10px 0}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); min-height:40px}
+  .brand svg{flex:none}
+  .brand .b-name{font-family:"Pixelify Sans",sans-serif; font-weight:700; letter-spacing:.06em; font-size:17px; line-height:1.1}
+  .brand .b-sub{font-family:"VT323",monospace; font-size:16px; letter-spacing:.28em; color:var(--pink-deep); text-transform:uppercase; line-height:1}
+  nav.links{margin-left:auto; display:flex; gap:4px; flex-wrap:wrap}
+  nav.links a{
+    color:var(--ink-soft); text-decoration:none; font-family:"Pixelify Sans",sans-serif;
+    font-size:15px; font-weight:600; padding:9px 12px; min-height:40px;
+    display:inline-flex; align-items:center; border:2px solid transparent;
+  }
+  nav.links a::before{content:"\25B6"; font-size:9px; margin-right:6px; opacity:0; color:var(--pink-deep)}
+  nav.links a:hover{color:var(--sage-deep); background:var(--sage-tint); border-color:var(--sage)}
+  nav.links a:hover::before{opacity:1}
+  @media (max-width:640px){
+    .nav-in{flex-direction:column; align-items:flex-start; gap:2px; padding:10px 0 8px}
+    .brand .b-name{font-size:15px; white-space:nowrap}
+    nav.links{margin-left:0}
+    nav.links a{padding:8px 7px; font-size:13.5px; min-height:38px}
+    nav.links a::before{display:none}
+    nav.links a:first-child{padding-left:0}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; text-align:center; padding:44px 0 50px}
+  .pixel-scene{
+    max-width:720px; margin:0 auto; border:3px solid var(--frame); background:var(--sky-tint);
+    box-shadow:var(--pix-shadow), inset 0 0 0 3px var(--panel);
+    padding:6px;
+  }
+  .pixel-scene svg{display:block; width:100%; height:auto}
+  .press-start{
+    font-family:"VT323",monospace; font-size:23px; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--pink-deep); margin:20px 0 0; padding-left:.3em;
+    animation:blink 1.3s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:.2}}
+  .hero .rule{display:flex; align-items:center; gap:14px; justify-content:center; margin:14px auto 18px; max-width:520px}
+  .hero .rule::before,.hero .rule::after{
+    content:""; height:8px; flex:1;
+    background:repeating-conic-gradient(rgba(125,199,232,.4) 0% 25%, transparent 0% 50%);
+    background-size:8px 8px;
+  }
+  .hero .rule span{font-family:"VT323",monospace; color:var(--sage-deep); font-size:19px; letter-spacing:.22em; text-transform:uppercase; white-space:nowrap}
+  @media (max-width:560px){
+    .hero .rule{gap:10px}
+    .hero .rule::before,.hero .rule::after{flex:0 1 28px}
+    .hero .rule span{font-size:15px; letter-spacing:.06em; white-space:normal; text-align:center}
+  }
+  h1{
+    font-family:"Pixelify Sans",sans-serif; font-weight:700; margin:0 auto; max-width:820px;
+    font-size:clamp(34px,6vw,58px); line-height:1.12; letter-spacing:.01em;
+    text-shadow:3px 3px 0 rgba(56,130,180,.55);
+  }
+  h1 em{font-style:normal; color:var(--sage-deep); text-shadow:3px 3px 0 rgba(125,199,232,.45)}
+  .hero p.lede{max-width:640px; margin:20px auto 0; color:var(--ink-soft); font-size:17.5px}
+  .hero-cta{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:30px}
+
+  /* RPG-menu buttons */
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    padding:11px 20px; font-family:"Pixelify Sans",sans-serif; font-weight:600; font-size:16px; min-height:48px;
+    border:3px solid var(--sage-deep); color:var(--sage-deep); background:var(--panel);
+    box-shadow:4px 4px 0 rgba(56,130,180,.45);
+    transition:transform .08s, box-shadow .08s, background .12s;
+  }
+  .btn::before{content:"\25B6"; font-size:10px; opacity:0; margin-left:-4px; transition:opacity .1s}
+  .btn:hover{background:var(--sage-tint); transform:translate(-1px,-1px); box-shadow:5px 5px 0 rgba(56,130,180,.5)}
+  .btn:hover::before{opacity:1}
+  .btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 rgba(56,130,180,.45)}
+  .btn.solid{background:linear-gradient(135deg,#2b6ea6,#1a4a73); color:#f2f9fd; border-color:#7cc7e8}
+  .btn.solid:hover{background:linear-gradient(135deg,#3580bd,#205a86)}
+  .hero-stats{
+    display:flex; justify-content:center; flex-wrap:wrap; margin:44px auto 0; max-width:700px;
+    border:3px solid var(--frame); background:rgba(13,30,50,.9); box-shadow:var(--pix-shadow);
+  }
+  .hero-stats div{flex:1 1 150px; padding:14px 10px 12px}
+  .hero-stats div+div{border-left:2px dashed var(--line-soft)}
+  @media (max-width:560px){ .hero-stats div{flex:1 1 40%} .hero-stats div:nth-child(3){border-left:none} }
+  .hero-stats b{display:block; font-family:"Pixelify Sans",sans-serif; font-size:27px; color:var(--sage-deep); font-weight:700; line-height:1.15}
+  .hero-stats span{font-family:"VT323",monospace; font-size:17px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0 8px}
+  .sec-head{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:8px}
+  .sec-head h2{font-family:"Pixelify Sans",sans-serif; font-weight:700; font-size:clamp(25px,3.6vw,33px); margin:0; text-shadow:2px 2px 0 rgba(56,130,180,.6)}
+  .sec-head h2::before{content:"\25B6 "; color:var(--pink-deep); font-size:.62em; vertical-align:.18em}
+  .sec-head .sec-note{color:var(--muted); font-size:14.5px}
+  .sec-rule{
+    height:8px; margin:14px 0 26px;
+    background:repeating-conic-gradient(rgba(125,199,232,.35) 0% 25%, transparent 0% 50%);
+    background-size:8px 8px;
+    -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);
+            mask-image:linear-gradient(90deg,#000 55%,transparent);
+  }
+
+  /* ---------- featured : game-case window ---------- */
+  .featured{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:0; overflow:hidden;
+    border:3px solid var(--frame); background:var(--panel); box-shadow:var(--pix-shadow);
+  }
+  @media (max-width:820px){ .featured{grid-template-columns:1fr} }
+  .shot{position:relative; min-height:300px; background:var(--sky-tint)}
+  .shot svg.scene{position:absolute; inset:0; width:100%; height:100%}
+  .shot .shot-tag{
+    position:absolute; left:12px; bottom:12px; z-index:2;
+    font-family:"VT323",monospace; font-size:16px; letter-spacing:.1em;
+    color:#cfe9f8; background:rgba(8,20,36,.88); border:2px solid var(--gold-dim);
+    padding:2px 9px; box-shadow:3px 3px 0 rgba(56,130,180,.35);
+  }
+  .featured-body{padding:30px 30px 28px; display:flex; flex-direction:column; outline:2px dashed var(--line-soft); outline-offset:-12px}
+  .eyebrow{font-family:"VT323",monospace; font-size:19px; letter-spacing:.22em; text-transform:uppercase; color:var(--sky-deep); margin:0 0 8px}
+  .featured-body h3{font-family:"Pixelify Sans",sans-serif; font-size:29px; font-weight:700; margin:0 0 6px; line-height:1.2}
+  .featured-body .sub{color:var(--muted); font-size:14px; margin:0 0 14px}
+  .featured-body p.desc{color:var(--ink-soft); margin:0 0 18px; font-size:15.5px}
+  .feat-list{list-style:none; margin:0 0 22px; padding:0; display:grid; gap:8px}
+  .feat-list li{display:flex; gap:10px; color:var(--ink-soft); font-size:14.5px}
+  .feat-list li::before{content:""; width:8px; height:8px; background:var(--pink); border:2px solid var(--pink-deep); margin-top:7px; flex:none}
+  .featured-body .row{margin-top:auto; display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+
+  /* badges / platform tags */
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; font-family:"VT323",monospace; font-size:18px;
+    letter-spacing:.1em; padding:2px 11px 0; border:2px solid; text-transform:uppercase; line-height:1.35;
+  }
+  .badge::before{content:""; width:8px; height:8px; background:currentColor; flex:none}
+  .badge.ready{color:var(--ready); border-color:var(--ready); background:var(--sage-tint)}
+  .badge.testing{color:var(--testing); border-color:var(--testing); background:#14365a}
+  .badge.progress{color:var(--progress); border-color:var(--progress); background:var(--peach-tint)}
+  .plat{font-family:"VT323",monospace; font-size:18px; letter-spacing:.08em;
+    border:2px solid var(--sky); padding:2px 10px 0; background:var(--sky-tint); color:var(--sky-deep); line-height:1.35}
+
+  /* HP / progress bar */
+  .hp-row{display:flex; align-items:center; gap:9px; margin:0 0 14px}
+  .hp-label{font-family:"VT323",monospace; font-size:18px; letter-spacing:.14em; color:var(--pink-deep)}
+  .hp-track{display:flex; gap:2px}
+  .hp-seg{width:13px; height:11px; background:#12283f; border:1px solid var(--line)}
+  .hp-seg.on.ready{background:#56b8dd; border-color:var(--sage-deep)}
+  .hp-seg.on.testing{background:#d9b878; border-color:var(--testing)}
+  .hp-seg.on.progress{background:var(--peach); border-color:var(--progress)}
+  .hp-state{font-family:"VT323",monospace; font-size:17px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+  @media (max-width:380px){ .hp-seg{width:10px} }
+
+  /* ---------- filters : menu chips ---------- */
+  .filters{display:flex; flex-wrap:wrap; gap:12px 28px; margin-bottom:22px}
+  .filter-group{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .filter-group .fg-label{font-family:"VT323",monospace; font-size:19px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-right:2px}
+  .chip{
+    background:var(--panel); border:2px solid var(--line); color:var(--ink-soft);
+    padding:7px 15px; font-family:"Pixelify Sans",sans-serif; font-size:14.5px; font-weight:600; min-height:42px;
+    box-shadow:3px 3px 0 rgba(30,80,130,.55);
+    transition:transform .08s, box-shadow .08s, background .12s, border-color .12s;
+  }
+  .chip::before{content:"\25B6 "; font-size:9px; color:var(--pink-deep); opacity:0}
+  .chip:hover{border-color:var(--sage); color:var(--ink); transform:translate(-1px,-1px); box-shadow:4px 4px 0 rgba(56,130,180,.45)}
+  .chip:active{transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(30,80,130,.55)}
+  .chip[aria-pressed="true"]{background:var(--sage-tint); border-color:var(--sage-deep); color:var(--sage-deep)}
+  .chip[aria-pressed="true"]::before{opacity:1}
+  .filter-count{font-family:"VT323",monospace; font-size:20px; letter-spacing:.08em; color:var(--muted); margin:0 0 18px}
+  .filter-count b{color:var(--sage-deep)}
+
+  /* ---------- project cards : cartridges ---------- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px}
+  @media (max-width:400px){ .grid{grid-template-columns:1fr} }
+  .card{
+    position:relative; display:flex; flex-direction:column;
+    background:var(--panel); border:3px solid #2f5f86; overflow:hidden;
+    box-shadow:var(--pix-shadow-soft);
+    transition:border-color .15s, transform .1s, box-shadow .1s;
+  }
+  .card:hover{border-color:var(--sage-deep); transform:translate(-2px,-2px); box-shadow:7px 7px 0 rgba(56,130,180,.45)}
+  .card.selected{border-color:var(--sage-deep); box-shadow:7px 7px 0 rgba(125,199,232,.5)}
+  .card.selected::after{
+    content:"\25B6 SELECTED"; position:absolute; top:7px; right:10px; z-index:2;
+    font-family:"VT323",monospace; font-size:16px; letter-spacing:.12em; color:var(--pink-deep);
+    background:var(--pink-tint); border:2px solid var(--pink); padding:1px 8px 0;
+  }
+  .cart-top{
+    height:38px; flex:none; position:relative;
+    background:
+      repeating-linear-gradient(90deg, rgba(56,130,180,.45) 0 6px, rgba(191,230,251,.22) 6px 8px, transparent 8px 18px),
+      linear-gradient(180deg,#16324f,#0f2742);
+    border-bottom:3px solid #2f5f86;
+  }
+  .cart-top::after{
+    content:""; position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:76px; height:13px; background:var(--bg2); border:2px solid #2f5f86; border-top:none;
+  }
+  .cart-top::before{
+    content:""; position:absolute; left:10px; top:11px; width:9px; height:9px;
+    background:var(--panel); border:2px solid var(--sage);
+    box-shadow:calc(100vw) 0 0 transparent;
+  }
+  .cart-label{padding:20px 22px 22px; display:flex; flex-direction:column; flex:1; outline:2px dashed var(--line-soft); outline-offset:-10px}
+  .card .meta-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:13px}
+  .card h3{font-family:"Pixelify Sans",sans-serif; font-size:22px; font-weight:700; margin:0 0 4px; line-height:1.25}
+  .card .kind{font-family:"VT323",monospace; color:var(--gold-bright); font-size:18px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 10px}
+  .card p.desc{color:var(--ink-soft); font-size:14.5px; margin:0 0 16px}
+  .card .stage{
+    margin-top:auto; padding-top:14px; border-top:2px dashed var(--line-soft);
+    display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;
+  }
+  .stage-text{font-size:13px; color:var(--muted)}
+  .stage-text b{font-family:"VT323",monospace; font-size:17px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
+  .details-btn{
+    background:var(--sage-tint); border:3px solid var(--sage-deep); color:var(--sage-deep);
+    padding:7px 16px; font-family:"Pixelify Sans",sans-serif; font-weight:600; font-size:15px; min-height:42px;
+    box-shadow:3px 3px 0 rgba(56,130,180,.45);
+    transition:transform .08s, box-shadow .08s, background .12s;
+  }
+  .details-btn::before{content:"\25B6 "; font-size:9px; color:var(--pink-deep); opacity:0}
+  .details-btn:hover{background:#1a3d5c}
+  .details-btn:hover::before{opacity:1}
+  .details-btn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(56,130,180,.45)}
+  .empty{
+    display:none; text-align:center; padding:44px 20px; color:var(--muted);
+    border:3px dashed var(--line); font-family:"VT323",monospace; font-size:21px; letter-spacing:.06em;
+    background:rgba(13,30,50,.7);
+  }
+  .empty.show{display:block}
+
+  /* ---------- detail panel : status window ---------- */
+  .detail{
+    margin-top:36px; border:3px solid var(--frame); overflow:hidden;
+    background:var(--panel); box-shadow:var(--pix-shadow);
+  }
+  .detail-head{padding:28px 30px 0}
+  .detail-head .meta-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px}
+  .detail-head h3{font-family:"Pixelify Sans",sans-serif; font-size:clamp(25px,4vw,33px); font-weight:700; margin:0 0 6px; line-height:1.2}
+  .detail-head .kind{font-family:"VT323",monospace; color:var(--gold-bright); letter-spacing:.16em; text-transform:uppercase; font-size:19px; margin:0 0 12px}
+  .detail-head p.desc{color:var(--ink-soft); max-width:760px; margin:0 0 16px}
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:22px 30px 4px}
+  @media (max-width:760px){ .gallery{grid-template-columns:1fr} .gallery .shot{min-height:190px} }
+  .gallery .shot{min-height:170px; overflow:hidden; border:3px solid #2f5f86; box-shadow:4px 4px 0 rgba(30,80,130,.5)}
+  .detail-cols{display:grid; grid-template-columns:1.25fr 1fr; gap:34px; padding:26px 30px 30px}
+  @media (max-width:820px){ .detail-cols{grid-template-columns:1fr; gap:26px} .detail-head,.gallery,.detail-cols{padding-left:20px;padding-right:20px} }
+  .detail h4{font-family:"Pixelify Sans",sans-serif; font-size:19px; font-weight:700; margin:0 0 16px; color:var(--sage-deep)}
+  .detail h4::before{content:"\25B6 "; color:var(--pink-deep); font-size:.65em; vertical-align:.15em}
+  .changelog{list-style:none; margin:0; padding:0}
+  .changelog li{position:relative; padding:0 0 16px 24px; border-left:3px dotted var(--sage); margin-left:5px}
+  .changelog li:last-child{padding-bottom:2px}
+  .changelog li::before{
+    content:""; position:absolute; left:-7px; top:7px; width:9px; height:9px;
+    background:var(--pink); border:2px solid var(--pink-deep);
+  }
+  .changelog .ver{font-family:"VT323",monospace; font-size:19px; color:var(--gold-bright); letter-spacing:.1em; text-transform:uppercase}
+  .changelog p{margin:2px 0 0; color:var(--ink-soft); font-size:14.5px}
+  .install{list-style:none; counter-reset:step; margin:0 0 22px; padding:0; display:grid; gap:12px}
+  .install li{counter-increment:step; display:flex; gap:12px; color:var(--ink-soft); font-size:14.5px}
+  .install li::before{
+    content:counter(step); flex:none; width:28px; height:28px;
+    border:3px solid var(--sage-deep); color:var(--sage-deep); background:var(--sage-tint);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Pixelify Sans",sans-serif; font-weight:700; font-size:15px; margin-top:1px;
+    box-shadow:3px 3px 0 rgba(56,130,180,.4);
+  }
+  .download-box{border:3px dashed var(--gold-dim); padding:18px; background:var(--peach-tint)}
+  .download-box .dl-title{font-family:"Pixelify Sans",sans-serif; font-weight:700; font-size:17px; margin:0 0 6px; display:flex; align-items:center; gap:10px}
+  .download-box p{color:var(--muted); font-size:13.5px; margin:0 0 14px}
+  .btn.disabled,.btn[disabled]{opacity:.6; cursor:not-allowed; border-style:dashed; width:100%; justify-content:center; box-shadow:none}
+  .btn.disabled::before{display:none}
+  .btn.disabled:hover{background:var(--panel); transform:none; box-shadow:none}
+
+  /* ---------- how it works ---------- */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  @media (max-width:820px){ .steps{grid-template-columns:1fr} }
+  .step{border:3px solid #2f5f86; padding:24px; background:rgba(13,30,50,.92); box-shadow:var(--pix-shadow-soft)}
+  .step .num{
+    font-family:"Pixelify Sans",sans-serif; font-size:22px; font-weight:700; color:var(--sage-deep);
+    display:inline-flex; align-items:center; justify-content:center; width:52px; height:44px;
+    background:var(--sage-tint); border:3px solid var(--sage-deep); box-shadow:3px 3px 0 rgba(56,130,180,.45);
+  }
+  .step:nth-child(2) .num{background:var(--sky-tint); border-color:var(--sky-deep); color:var(--sky-deep)}
+  .step:nth-child(3) .num{background:var(--peach-tint); border-color:var(--peach-deep); color:var(--peach-deep)}
+  .step h3{font-family:"Pixelify Sans",sans-serif; font-size:18px; margin:14px 0 8px; font-weight:700}
+  .step p{color:var(--ink-soft); font-size:14.5px; margin:0}
+  .step code{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--sage-deep);
+    background:var(--sage-tint); padding:1px 6px; border:1px solid var(--sage)}
+
+  /* ---------- about / support ---------- */
+  .two-col{display:grid; grid-template-columns:1.3fr 1fr; gap:22px}
+  @media (max-width:820px){ .two-col{grid-template-columns:1fr} }
+  .panel{border:3px solid #2f5f86; padding:28px; background:rgba(13,30,50,.92); box-shadow:var(--pix-shadow-soft)}
+  .panel h3{font-family:"Pixelify Sans",sans-serif; font-size:23px; font-weight:700; margin:0 0 12px}
+  .panel p{color:var(--ink-soft); font-size:15px; margin:0 0 12px}
+  .panel p:last-child{margin-bottom:0}
+  .support{text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--pink-tint); border-color:var(--pink)}
+  .support .cup{margin-bottom:8px}
+  .support .btn{margin-top:14px; width:auto}
+  .support .btn.disabled:hover{background:var(--panel)}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:68px; background:linear-gradient(180deg,rgba(10,26,46,.75),rgba(6,13,24,.9))}
+  footer::before{
+    content:""; display:block; height:16px;
+    background:repeating-conic-gradient(rgba(125,199,232,.4) 0% 25%, rgba(13,30,50,.6) 0% 50%);
+    background-size:16px 16px;
+    border-top:3px solid var(--frame); border-bottom:3px solid var(--frame);
+  }
+  .foot{padding:32px 0 44px; display:grid; gap:18px}
+  .disclaimer{
+    border:3px dashed var(--gold-dim); padding:18px 20px;
+    background:rgba(13,30,50,.85);
+    color:var(--muted); font-size:13.5px; line-height:1.65;
+  }
+  .disclaimer b{color:var(--ink-soft)}
+  .foot-row{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:13.5px}
+  .foot-row .display{letter-spacing:.08em; color:var(--ink-soft); font-size:14px; font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Revival Project by Val — home">
+      <svg width="36" height="32" viewBox="0 0 48 40" shape-rendering="crispEdges" aria-hidden="true"><rect x="10.5" y="8.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="8.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="8.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="33.0" y="8.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="6.0" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="10.5" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="33.0" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="37.5" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="6.0" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="10.5" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="33.0" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="37.5" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="10.5" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="33.0" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="26.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="26.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="26.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="26.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="30.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="30.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="38" y="2" width="4" height="4" fill="#a8d8f0"/><rect x="36" y="4" width="8" height="4" fill="#a8d8f0"/><rect x="38" y="8" width="4" height="4" fill="#a8d8f0"/><rect x="2" y="0" width="4" height="4" fill="#3f83b5"/><rect x="0" y="2" width="8" height="4" fill="#3f83b5"/><rect x="2" y="6" width="4" height="4" fill="#3f83b5"/></svg>
+      <span>
+        <span class="b-name">REVIVAL PROJECT</span><br />
+        <span class="b-sub">by Val</span>
+      </span>
+    </a>
+    <nav class="links" aria-label="Site">
+      <a href="#featured">Featured</a>
+      <a href="#projects">Projects</a>
+      <a href="#how">How patching works</a>
+      <a href="#about">About</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="pixel-scene" role="img" aria-label="Pixel-art night landscape: a stepped moon and stars over dark blue hills, with a tiny knight and companion on a path">
+    <svg viewBox="0 0 640 260" shape-rendering="crispEdges" aria-hidden="true">
+      <defs><linearGradient id="herosky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#040a16"/><stop offset=".55" stop-color="#0d2a47"/><stop offset="1" stop-color="#1d4a6e"/>
+      </linearGradient></defs>
+      <rect width="640" height="260" fill="url(#herosky)"/><g fill="#eaf4fc"><rect x="36" y="24" width="4" height="4"/><rect x="120" y="52" width="3" height="3" opacity=".8"/><rect x="196" y="28" width="4" height="4"/><rect x="268" y="64" width="3" height="3" opacity=".7"/><rect x="352" y="34" width="4" height="4"/><rect x="408" y="20" width="3" height="3" opacity=".8"/><rect x="452" y="96" width="3" height="3" opacity=".7"/><rect x="588" y="118" width="4" height="4"/><rect x="84" y="104" width="3" height="3" opacity=".7"/><rect x="300" y="112" width="3" height="3" opacity=".6"/></g><g fill="#7cc7e8"><rect x="162" y="86" width="3" height="3" opacity=".8"/><rect x="392" y="84" width="3" height="3" opacity=".8"/><rect x="540" y="140" width="3" height="3" opacity=".7"/></g>
+      <!-- stepped pixel sun -->
+      <g fill="#dceef8"><rect x="500" y="26" width="56" height="56"/><rect x="492" y="34" width="72" height="40"/><rect x="508" y="18" width="40" height="72"/></g>
+      <g fill="#f2f9fd"><rect x="508" y="34" width="40" height="40"/></g><g fill="#bcd9ea"><rect x="516" y="42" width="8" height="8"/><rect x="532" y="56" width="6" height="6"/><rect x="514" y="60" width="5" height="5"/></g>
+      <rect x="72" y="34" width="32" height="8" fill="#1e4066" opacity=".95"/><rect x="64" y="42" width="48" height="8" fill="#1e4066" opacity=".95"/><rect x="56" y="50" width="64" height="8" fill="#1e4066" opacity=".95"/><rect x="252" y="22" width="28" height="7" fill="#1e4066" opacity=".95"/><rect x="245" y="29" width="42" height="7" fill="#1e4066" opacity=".95"/><rect x="238" y="36" width="56" height="7" fill="#1e4066" opacity=".95"/><rect x="420" y="58" width="24" height="6" fill="#1e4066" opacity=".95"/><rect x="414" y="64" width="36" height="6" fill="#1e4066" opacity=".95"/><rect x="408" y="70" width="48" height="6" fill="#1e4066" opacity=".95"/>
+      <g fill="#7fb3d9"><rect x="150" y="70" width="8" height="4"/><rect x="158" y="66" width="8" height="4"/><rect x="166" y="70" width="8" height="4"/>
+      <rect x="330" y="88" width="8" height="4"/><rect x="338" y="84" width="8" height="4"/><rect x="346" y="88" width="8" height="4"/></g>
+      <!-- far stepped hills -->
+      <path d="M0 168h64v-16h64v-12h72v16h64v-20h72v14h64v-10h72v18h64v-14h104v116H0Z" fill="#17405f"/>
+      <!-- near hills -->
+      <path d="M0 204h80v-14h72v12h80v-16h88v14h80v-10h88v14h72v-8h80v64H0Z" fill="#123452"/>
+      <path d="M0 232h96v-10h88v10h96v-12h96v12h88v-10h96v10h80v28H0Z" fill="#0a233c"/>
+      <!-- path -->
+      <path d="M292 260l14-22h28l16 22Z" fill="#2c4f6e"/>
+      <g fill="#3a6488"><rect x="306" y="246" width="12" height="5"/><rect x="318" y="236" width="10" height="5"/></g>
+      <rect x="96" y="186" width="8" height="20" fill="#2a3f55"/><rect x="88" y="158" width="24" height="28" fill="#0a233c"/><rect x="84" y="166" width="32" height="16" fill="#123452"/><rect x="92" y="150" width="16" height="12" fill="#1a4a6e"/><rect x="92" y="166" width="6" height="6" fill="#7cc7e8"/><rect x="104" y="174" width="6" height="6" fill="#0a1e36"/><rect x="504" y="182" width="8" height="20" fill="#2a3f55"/><rect x="496" y="154" width="24" height="28" fill="#0a233c"/><rect x="492" y="162" width="32" height="16" fill="#123452"/><rect x="500" y="146" width="16" height="12" fill="#1a4a6e"/><rect x="500" y="162" width="6" height="6" fill="#7cc7e8"/><rect x="512" y="170" width="6" height="6" fill="#0a1e36"/><rect x="190" y="208" width="8" height="20" fill="#2a3f55"/><rect x="182" y="180" width="24" height="28" fill="#0a233c"/><rect x="178" y="188" width="32" height="16" fill="#123452"/><rect x="186" y="172" width="16" height="12" fill="#1a4a6e"/><rect x="186" y="188" width="6" height="6" fill="#7cc7e8"/><rect x="198" y="196" width="6" height="6" fill="#0a1e36"/>
+      <!-- flowers -->
+      <g><rect x="60" y="226" width="6" height="6" fill="#7cc7e8"/><rect x="140" y="240" width="6" height="6" fill="#f2f9fd"/>
+      <rect x="440" y="232" width="6" height="6" fill="#7cc7e8"/><rect x="540" y="222" width="6" height="6" fill="#eaf4fc"/>
+      <rect x="230" y="226" width="6" height="6" fill="#eaf4fc"/><rect x="392" y="244" width="6" height="6" fill="#f2f9fd"/></g>
+      <!-- tiny knight -->
+      <g>
+        <rect x="312" y="196" width="16" height="14" fill="#bcd9ea"/><rect x="316" y="190" width="8" height="8" fill="#7cc7e8"/>
+        <rect x="316" y="202" width="8" height="4" fill="#7fb3d9"/>
+        <rect x="310" y="210" width="20" height="16" fill="#7cc7e8"/><rect x="316" y="210" width="8" height="16" fill="#122c47"/>
+        <rect x="312" y="226" width="6" height="10" fill="#7fb3d9"/><rect x="322" y="226" width="6" height="10" fill="#7fb3d9"/>
+        <rect x="332" y="204" width="5" height="20" fill="#a8d8f0"/><rect x="330" y="222" width="9" height="5" fill="#8fc7e8"/>
+      </g>
+      <!-- companion -->
+      <g><rect x="352" y="216" width="18" height="14" fill="#a8d8f0"/><rect x="356" y="210" width="10" height="8" fill="#a8d8f0"/>
+      <rect x="357" y="220" width="4" height="4" fill="#0a233c"/><rect x="364" y="220" width="4" height="4" fill="#0a233c"/>
+      <rect x="354" y="230" width="5" height="6" fill="#7cc7e8"/><rect x="364" y="230" width="5" height="6" fill="#7cc7e8"/></g>
+      <rect x="368.4" y="192.0" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="370.8" y="192.0" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="378.0" y="192.0" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="380.4" y="192.0" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="366.0" y="194.4" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="368.4" y="194.4" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="370.8" y="194.4" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="373.2" y="194.4" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="375.6" y="194.4" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="378.0" y="194.4" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="380.4" y="194.4" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="382.8" y="194.4" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="366.0" y="196.8" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="368.4" y="196.8" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="370.8" y="196.8" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="373.2" y="196.8" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="375.6" y="196.8" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="378.0" y="196.8" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="380.4" y="196.8" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="382.8" y="196.8" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="368.4" y="199.2" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="370.8" y="199.2" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="373.2" y="199.2" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="375.6" y="199.2" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="378.0" y="199.2" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="380.4" y="199.2" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="370.8" y="201.6" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="373.2" y="201.6" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="375.6" y="201.6" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="378.0" y="201.6" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="373.2" y="204.0" width="2.4" height="2.4" fill="#7cc7e8"/><rect x="375.6" y="204.0" width="2.4" height="2.4" fill="#7cc7e8"/>
+    </svg>
+  </div>
+  <p class="press-start" aria-hidden="true">Press Start</p>
+    <div class="rule"><span>Fan translation · Preservation · Mods</span></div>
+    <h1>Games left behind,<br /><em>brought back to life.</em></h1>
+    <p class="lede">
+      Revival Project is a small, unofficial workshop translating and restoring
+      overlooked games — so the stories that never left Japan, and the classics
+      that deserve a second run, can be played by everyone.
+    </p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#projects">Browse the projects</a>
+      <a class="btn" href="#how">How patching works</a>
+    </div>
+    <div class="hero-stats" aria-label="Project summary">
+      <div><b>7</b><span>Projects</span></div>
+      <div><b>3</b><span>Platforms</span></div>
+      <div><b>xdelta</b><span>Patches only</span></div>
+      <div><b>Free</b><span>Always</span></div>
+    </div>
+  </div>
+
+  <!-- ================= FEATURED ================= -->
+  <section id="featured" aria-labelledby="featured-h">
+    <div class="sec-head">
+      <h2 id="featured-h">Featured project</h2>
+      <span class="sec-note">The current flagship — in active testing</span>
+    </div>
+    <div class="sec-rule"></div>
+    <article class="featured">
+      <div class="shot" data-scene="guardian" role="img" aria-label="Stylised placeholder artwork for Guardian's Crusade — a knight and a small companion beneath a golden sky"></div>
+      <div class="featured-body">
+        <p class="eyebrow">PlayStation · Quality-of-life mod</p>
+        <h3>Guardian&rsquo;s Crusade — QoL + Tech</h3>
+        <p class="sub">A modernised second run for a PS1 cult classic</p>
+        <p class="desc">
+          Everything the original almost had: a dedicated Tech command menu with three
+          new knight techniques, fast travel between all 22 inns, categorised Living
+          Toys, a world map with place names, and a little companion whose feelings
+          you can finally see.
+        </p>
+        <ul class="feat-list">
+          <li>New battle <b>&nbsp;Tech&nbsp;</b> menu — Tech Sword, Holy Cross, Holy Guardian</li>
+          <li>Fast travel, minimap cone, chest tracker &amp; Living Toy glow</li>
+          <li>Baby affection HUD with Love / Fear meters</li>
+        </ul>
+        <div class="row">
+          <span class="badge testing">In testing</span>
+          <button class="details-btn" type="button" data-open="guardians-crusade">View details</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="sec-head">
+      <h2 id="projects-h">All projects</h2>
+      <span class="sec-note">Filter by platform or status, then open a project for its changelog and install guide</span>
+    </div>
+    <div class="sec-rule"></div>
+
+    <div class="filters">
+      <div class="filter-group" role="group" aria-label="Filter by platform">
+        <span class="fg-label">Platform</span>
+        <button class="chip" type="button" data-filter-type="platform" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter-type="platform" data-filter="PS1" aria-pressed="false">PS1</button>
+        <button class="chip" type="button" data-filter-type="platform" data-filter="PS Vita" aria-pressed="false">PS Vita</button>
+        <button class="chip" type="button" data-filter-type="platform" data-filter="Android" aria-pressed="false">Android</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter by status">
+        <span class="fg-label">Status</span>
+        <button class="chip" type="button" data-filter-type="status" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter-type="status" data-filter="ready" aria-pressed="false">Ready</button>
+        <button class="chip" type="button" data-filter-type="status" data-filter="testing" aria-pressed="false">In testing</button>
+        <button class="chip" type="button" data-filter-type="status" data-filter="progress" aria-pressed="false">In progress</button>
+      </div>
+    </div>
+    <p class="filter-count" id="filterCount" aria-live="polite"></p>
+
+    <div class="grid" id="projectGrid"></div>
+    <div class="empty" id="emptyState">No projects match that combination yet — try clearing a filter.</div>
+
+    <!-- detail panel -->
+    <article class="detail" id="detail" aria-live="polite"></article>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section id="how" aria-labelledby="how-h">
+    <div class="sec-head">
+      <h2 id="how-h">How patching works</h2>
+      <span class="sec-note">You bring your own copy of the game — we only ship the difference</span>
+    </div>
+    <div class="sec-rule"></div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Start from your own copy</h3>
+        <p>Every project lists the exact original release it targets. Dump or use your own legally obtained copy of that version — nothing here includes game data.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Apply the xdelta patch</h3>
+        <p>Downloads are small <code>.xdelta</code> files. Apply one to your copy with a free patcher such as Delta Patcher or xdelta3, following the steps on each project page.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Play it your way</h3>
+        <p>Run the patched result on original hardware with a flashcart / CFW setup, or in your emulator of choice. Each project notes where it was tested.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT / SUPPORT ================= -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head">
+      <h2 id="about-h">About the project</h2>
+    </div>
+    <div class="sec-rule"></div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Why &ldquo;Revival&rdquo;?</h3>
+        <p>
+          Some games never got a translation. Some got one, then quietly disappeared
+          from shelves and storefronts. Revival Project by Val exists for both:
+          careful fan translations, preservation-minded fixes, and quality-of-life
+          mods that respect the original work.
+        </p>
+        <p>
+          Every project is tested on real hardware or a faithful emulator before it
+          is marked ready, and nothing is released until it survives a fresh boot —
+          not just a savestate. Work happens in the open, one build at a time.
+        </p>
+        <p>
+          This page is the project&rsquo;s public shelf: status, changelogs, and —
+          once each build is approved — its patch download.
+        </p>
+      </div>
+      <div class="panel support" id="support">
+        <svg class="cup" width="52" height="44" viewBox="0 0 56 44" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="4" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="4" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="4" width="6" height="6" fill="#7cc7e8"/><rect x="40" y="4" width="6" height="6" fill="#7cc7e8"/><rect x="4" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="10" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="40" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="46" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="4" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="10" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="40" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="46" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="10" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="40" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="28" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="28" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="28" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="28" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="34" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="34" width="6" height="6" fill="#7cc7e8"/><rect x="14" y="12" width="6" height="6" fill="#122c47"/></svg>
+        <h3>Support the workshop</h3>
+        <p>
+          Patches are free, always. If a revived game made your week, a coffee
+          helps cover testing hardware, hosting, and long nights in a hex editor.
+        </p>
+        <button class="btn disabled" type="button" disabled aria-disabled="true">Ko-fi — coming soon</button>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px">Support link opens with the first public release.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="disclaimer">
+      <b>Disclaimer.</b> Revival Project by Val is an unofficial, non-commercial fan
+      effort and is not affiliated with or endorsed by the original publishers or
+      rights holders. All game titles and trademarks belong to their respective owners.
+      Patches are distributed <b>free of charge</b> as <b>xdelta files only</b> and contain
+      no copyrighted game data — <b>no ROMs or ISOs are provided</b>. You must supply your
+      own legally obtained copy of each game. If you enjoy a revived title, please
+      support the original creators where you can.
+    </div>
+    <div class="foot-row">
+      <span class="display">REVIVAL PROJECT BY VAL</span>
+      <span>Unofficial fan translations &amp; preservation mods · Patch by Val</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var STATUS = {
+    ready:    { label: "Ready",       cls: "ready" },
+    testing:  { label: "In testing",  cls: "testing" },
+    progress: { label: "In progress", cls: "progress" }
+  };
+
+  /* Stylised placeholder scenes (inline SVG) — swapped for real screenshots at release. */
+  var sceneSeq = 0;
+  function pxCloud(x,y,u){
+    return '<rect x="'+(x+2*u)+'" y="'+y+'" width="'+(4*u)+'" height="'+u+'" fill="#1e4066" opacity=".95"/>'
+      + '<rect x="'+(x+u)+'" y="'+(y+u)+'" width="'+(6*u)+'" height="'+u+'" fill="#1e4066" opacity=".95"/>'
+      + '<rect x="'+x+'" y="'+(y+2*u)+'" width="'+(8*u)+'" height="'+u+'" fill="#1e4066" opacity=".95"/>';
+  }
+  function pxTree(x,y){
+    return '<rect x="'+(x+11)+'" y="'+(y+30)+'" width="7" height="16" fill="#2a3f55"/>'
+      + '<rect x="'+(x+3)+'" y="'+(y+7)+'" width="23" height="24" fill="#0a233c"/>'
+      + '<rect x="'+x+'" y="'+(y+14)+'" width="29" height="14" fill="#123452"/>'
+      + '<rect x="'+(x+7)+'" y="'+y+'" width="15" height="10" fill="#1a4a6e"/>'
+      + '<rect x="'+(x+7)+'" y="'+(y+14)+'" width="5" height="5" fill="#14507e"/>';
+  }
+  function scene(hueA, hueB, motif){
+    var gid = "sceneg" + (++sceneSeq);
+    var sun = '<g fill="#dceef8"><rect x="292" y="52" width="44" height="44"/><rect x="284" y="60" width="60" height="28"/><rect x="300" y="44" width="28" height="60"/></g>'
+      + '<rect x="300" y="60" width="28" height="28" fill="#f2f9fd"/>'
+      + '<g fill="#bcd9ea"><rect x="306" y="66" width="7" height="7"/><rect x="318" y="78" width="5" height="5"/></g>'
+      + '<g fill="#eaf4fc"><rect x="30" y="110" width="4" height="4"/><rect x="120" y="84" width="3" height="3" opacity=".8"/><rect x="230" y="118" width="3" height="3" opacity=".7"/><rect x="356" y="128" width="4" height="4"/></g>';
+    var hillsFar = '<path d="M0 196h56v-16h60v-10h64v14h60v-18h64v12h56v-8h40v126H0Z" fill="#17405f"/>';
+    var hillsNear = '<path d="M0 236h72v-14h68v12h72v-14h76v12h64v-8h48v74H0Z" fill="#123452"/>'
+      + '<path d="M0 266h88v-10h80v10h88v-10h80v10h64v24H0Z" fill="#0a233c"/>';
+    var flowers = '<g><rect x="44" y="252" width="6" height="6" fill="#14507e"/><rect x="150" y="262" width="6" height="6" fill="#f2f9fd"/>'
+      + '<rect x="300" y="254" width="6" height="6" fill="#eaf4fc"/><rect x="352" y="266" width="6" height="6" fill="#14507e"/></g>';
+    var motifs = {
+      hills: hillsFar + hillsNear + pxTree(52,196) + pxTree(316,192) + flowers,
+      city:  '<g fill="#0d2742"><rect x="8" y="176" width="44" height="124"/><rect x="62" y="140" width="38" height="160"/><rect x="110" y="190" width="46" height="110"/>'
+           + '<rect x="166" y="128" width="40" height="172"/><rect x="216" y="172" width="44" height="128"/><rect x="270" y="150" width="38" height="150"/><rect x="318" y="186" width="46" height="114"/><rect x="372" y="158" width="28" height="142"/></g>'
+           + '<g fill="#bfe6fb"><rect x="20" y="192" width="8" height="8"/><rect x="74" y="158" width="8" height="8"/><rect x="178" y="146" width="8" height="8"/><rect x="228" y="190" width="8" height="8"/><rect x="282" y="168" width="8" height="8"/><rect x="332" y="202" width="8" height="8"/><rect x="122" y="208" width="8" height="8"/><rect x="380" y="176" width="8" height="8"/></g>'
+           + '<rect x="0" y="286" width="400" height="14" fill="#0a233c"/>',
+      sea:   '<rect x="0" y="208" width="400" height="92" fill="#14507e"/>'
+           + '<g fill="#2a5a86"><rect x="24" y="226" width="44" height="7"/><rect x="150" y="242" width="52" height="7"/><rect x="282" y="224" width="44" height="7"/><rect x="80" y="262" width="52" height="7"/><rect x="240" y="266" width="44" height="7"/></g>'
+           + '<path d="M0 300v-34h72v-10h56v44Z" fill="#2c4f6e"/><rect x="330" y="196" width="10" height="34" fill="#2a3f55"/>'
+           + '<g fill="#123452"><rect x="306" y="182" width="58" height="12"/><rect x="316" y="170" width="38" height="12"/></g>',
+      stage: '<g fill="#14304e"><rect x="0" y="0" width="52" height="300"/><rect x="348" y="0" width="52" height="300"/></g>'
+           + '<g fill="#1e4066"><rect x="14" y="0" width="10" height="300"/><rect x="376" y="0" width="10" height="300"/></g>'
+           + '<rect x="0" y="0" width="400" height="26" fill="#14304e"/>'
+           + '<ellipse cx="200" cy="272" rx="140" ry="18" fill="rgba(88,170,220,.3)"/>'
+           + '<g fill="#f2f9fd"><rect x="120" y="70" width="8" height="8"/><rect x="196" y="52" width="8" height="8"/><rect x="272" y="70" width="8" height="8"/></g>',
+      stars: '<g fill="#a8d8f0"><rect x="58" y="52" width="8" height="8"/><rect x="140" y="34" width="6" height="6"/><rect x="248" y="62" width="8" height="8"/><rect x="330" y="40" width="6" height="6"/></g>'
+           + '<g fill="#7cc7e8"><rect x="104" y="88" width="6" height="6"/><rect x="206" y="98" width="6" height="6"/><rect x="368" y="96" width="6" height="6"/></g>'
+           + hillsFar + hillsNear + pxTree(66,200) + flowers
+    };
+    return '<svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">'
+      + '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0" stop-color="'+hueA+'"/><stop offset="1" stop-color="'+hueB+'"/></linearGradient></defs>'
+      + '<rect width="400" height="300" fill="url(#'+gid+')"/>'
+      + sun + pxCloud(34,36,7) + pxCloud(168,22,6)
+      + (motifs[motif] || motifs.hills)
+      + '</svg>';
+  }
+  var FLOPPY = '<svg width="22" height="22" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">'
+    + '<rect x="2" y="2" width="20" height="20" fill="#7cc7e8"/><rect x="6" y="2" width="10" height="8" fill="#122c47"/>'
+    + '<rect x="13" y="4" width="3" height="5" fill="#bfe6fb"/><rect x="5" y="13" width="14" height="9" fill="#eaf4fc"/>'
+    + '<rect x="7" y="16" width="10" height="2" fill="#7cc7e8"/><rect x="7" y="19" width="7" height="2" fill="#3f83b5"/></svg>';
+  function hpBar(p){
+    var filled = p.status === "ready" ? 10 : p.status === "testing" ? 7 : 4;
+    var segs = "";
+    for(var i=0;i<10;i++){ segs += '<span class="hp-seg'+(i<filled ? " on "+p.status : "")+'"></span>'; }
+    return '<div class="hp-row" role="img" aria-label="Progress: '+STATUS[p.status].label+'">'
+      + '<span class="hp-label">HP</span><span class="hp-track">'+segs+'</span>'
+      + '<span class="hp-state">'+STATUS[p.status].label+'</span></div>';
+  }
+
+  var PROJECTS = [
+    {
+      id:"guardians-crusade",
+      title:"Guardian\u2019s Crusade \u2014 QoL + Tech",
+      platform:"PS1", status:"testing",
+      kind:"Quality-of-life mod",
+      stage:"Merged build in QA",
+      desc:"A modernised second run for the PS1 cult classic: a dedicated battle Tech menu with three new knight techniques, fast travel between all 22 inns, categorised Living Toys, a named world map, and a visible Love / Fear meter for your little companion.",
+      long:"Guardian\u2019s Crusade deserved more love than it got. This mod keeps the original game intact and layers on the conveniences a modern playthrough expects \u2014 plus a brand-new Tech command so the knight finally fights like one. The merged QoL + Tech build is currently in bug-hunt testing; it will be released only after it passes on real setups, not savestates.",
+      scenes:[["#0a1e36","#10273f","hills"],["#122c47","#14365a","stars"],["#10273f","#10273f","hills"]],
+      changelog:[
+        ["Merged build","QoL and Tech commands combined into a single patch; Mapster, Holy Cross effects and the Tech menu verified on fresh boot. Bug-hunt in progress."],
+        ["TechCmds","New battle Tech menu: Tech Sword (10 PP), Holy Cross (20 PP, all enemies, chance to paralyse), Holy Guardian (25 PP, heal + ATK/DEF up)."],
+        ["QoL line","Fast travel to 22 inns, Living Toy categories and glow hints, chest tracker, minimap cone, Baby affection HUD, movement speed \u00d72, skip-logos."]
+      ],
+      install:[
+        "Use your own copy of Guardian\u2019s Crusade (US, SLUS-00811) as a BIN/CUE image.",
+        "Apply the xdelta patch to the .bin with Delta Patcher or xdelta3.",
+        "Play the patched image in your emulator of choice or on hardware. Start from a fresh boot for the first session."
+      ],
+      downloadNote:"In testing \u2014 the public xdelta will appear here once QA passes."
+    },
+    {
+      id:"tomarunner",
+      title:"Tomarunner \u2014 English Patch",
+      platform:"PS1", status:"ready",
+      kind:"Fan translation",
+      stage:"Patch complete \u00b7 release pending",
+      desc:"The frantic PS1 runner, fully in English. Translation complete and the release patch is built \u2014 it goes public as soon as hosting is sorted.",
+      long:"A small game with a big heart and a lot of text hiding in odd places. The English patch is finished and packaged as an xdelta; only the public release step remains.",
+      scenes:[["#0d2440","#0a1e36","city"],["#10273f","#10273f","hills"],["#14365a","#122c47","city"]],
+      changelog:[
+        ["Release build","English patch packaged as xdelta and ready for release."],
+        ["Translation pass","Menus, dialogue and in-game text translated and fitted to the original space limits."]
+      ],
+      install:[
+        "Use your own copy of the original Japanese release as a BIN/CUE image.",
+        "Apply the xdelta patch to the .bin with Delta Patcher or xdelta3.",
+        "Play the patched image in your emulator of choice or on hardware."
+      ],
+      downloadNote:"Ready \u2014 public download opens with the site launch."
+    },
+    {
+      id:"reco-love",
+      title:"Reco Love: Blue Ocean / Gold Beach \u2014 English Patch",
+      platform:"PS Vita", status:"testing",
+      kind:"Fan translation",
+      stage:"Gold Beach hardware-passed \u00b7 final checks",
+      desc:"English patches for the Vita\u2019s sun-soaked Reco Love pair \u2014 Blue Ocean and Gold Beach \u2014 building on the community translation with new dialogue work, fixes and DLC support. Gold Beach already boots and plays on real hardware.",
+      long:"Covering both Reco Love editions, Blue Ocean and Gold Beach, with Gold Beach furthest along: built on the existing community English basis, with original dialogue translation filling the gaps, a choice-display fix, and translated DLC. The Gold Beach patch has passed on real Vita hardware; a few final checks (including a gauge fix and the remaining Free Reco screens) are still being verified before a public release.",
+      scenes:[["#0a1e36","#10273f","sea"],["#0d2440","#0a1e36","sea"],["#10273f","#10273f","sea"]],
+      changelog:[
+        ["Current build","Choice fix and DLC delivered; hardware test in progress."],
+        ["English basis","Community translation basis with new dialogue, fitted to the original text boxes."]
+      ],
+      install:[
+        "You need your own copy of Reco Love: Blue Ocean or Gold Beach (Gold Beach: PCSG00782) on a CFW Vita or in Vita3K.",
+        "Install the patch files via rePatch / your emulator\u2019s mod folder, as detailed in the release notes.",
+        "Launch the game \u2014 the Japanese title logo is kept, everything else reads in English."
+      ],
+      downloadNote:"In testing \u2014 download opens after the final hardware checks."
+    },
+    {
+      id:"dream-c-club",
+      title:"Dream C Club Zero Portable \u2014 English Patch",
+      platform:"PS Vita", status:"ready",
+      kind:"Fan translation",
+      stage:"v4.0.1 \u00b7 hardware-confirmed",
+      desc:"A from-scratch English translation of the Vita hostess-club sim, including all 84 downloadable DLC items. Confirmed working on real hardware.",
+      long:"Translated from scratch for the v1.04 basis of the game: story, menus, part-time jobs, karaoke and every piece of downloadable content. Version 4.0.1 is confirmed on real Vita hardware.",
+      scenes:[["#10273f","#10273f","stage"],["#10273f","#10273f","city"],["#101f3a","#10273f","stage"]],
+      changelog:[
+        ["v4.0.1","Current release basis (game v1.04), hardware-confirmed."],
+        ["DLC complete","All 84 downloadable DLC items translated."],
+        ["From scratch","Full English translation built from the ground up, fitted to the original UI space."]
+      ],
+      install:[
+        "You need your own copy of Dream C Club Zero Portable (PCSG00026), updated to v1.04, on a CFW Vita or in Vita3K.",
+        "Install the patch via rePatch / your emulator\u2019s mod folder, following the release notes for DLC order.",
+        "Launch and enjoy the club in English."
+      ],
+      downloadNote:"Ready \u2014 public download opens with the site launch."
+    },
+    {
+      id:"saekano",
+      title:"Saekano: Blessing Flowers \u2014 English Patch",
+      platform:"PS Vita", status:"testing",
+      kind:"Fan translation",
+      stage:"Font test in progress",
+      desc:"The Saekano visual novel on Vita, in English. The patch boots and enters the game on hardware; the final font is being chosen so every line sits perfectly.",
+      long:"A from-scratch English patch that already boots into the game on real hardware. The remaining work is typography: two candidate fonts are being compared on device so dialogue never clips and the text keeps its character.",
+      scenes:[["#0d2440","#122c47","stars"],["#10273f","#10273f","hills"],["#122c47","#101f3a","stars"]],
+      changelog:[
+        ["Font test","Two font builds (full Noto transplant vs. M PLUS) under hardware comparison."],
+        ["v3","Boots and enters the game on real Vita hardware."]
+      ],
+      install:[
+        "You need your own copy of Saekano: Blessing Flowers (PCSG00543) on a CFW Vita or in Vita3K.",
+        "Install the patch via rePatch / your emulator\u2019s mod folder, as detailed in the release notes.",
+        "Launch the game and read in English."
+      ],
+      downloadNote:"In testing \u2014 download opens once the font is locked."
+    },
+    {
+      id:"danmachi",
+      title:"DanMachi: Battle Chronicle \u2014 Offline English Patch",
+      platform:"Android", status:"progress",
+      kind:"Offline fan patch",
+      stage:"Boots in English \u00b7 polishing",
+      desc:"Keeping the DanMachi action RPG playable offline, in English: tens of thousands of translated strings ported to Android, with a friendlier offline rebalance.",
+      long:"When a live-service game ends, its story usually ends with it. This patch ports the PC fan translation to the Android build so the game boots and plays offline in English \u2014 dialogue, home screen and menus included \u2014 with an optional rebalance so offline progression feels fair without a server economy.",
+      scenes:[["#0d2440","#10273f","city"],["#122c47","#14365a","stars"],["#10273f","#0d2440","city"]],
+      changelog:[
+        ["Offline rebalance","Generous starting currency and reward multipliers for offline play; install test in progress."],
+        ["English boot","Patched build boots to an English title screen; dialogue and home UI verified clean."],
+        ["Port","57,000+ translated strings ported from the PC fan patch to Android, with font fallback and layout fixes."]
+      ],
+      install:[
+        "You need your own copy of the original Android game package (JP v3.1.0 basis).",
+        "Apply the patcher to your package on a PC, following the included guide \u2014 no new large download needed.",
+        "Install the patched package on your device or emulator and play offline."
+      ],
+      downloadNote:"In progress \u2014 download opens after install testing."
+    },
+    {
+      id:"tales-of-the-rays",
+      title:"Tales of the Rays \u2014 Offline English Patch",
+      platform:"Android", status:"progress",
+      kind:"Offline fan patch",
+      stage:"UI translation first",
+      desc:"Bringing the Tales mobile RPG back offline, in English \u2014 starting with the full UI, then the first story arc.",
+      long:"An offline English revival of Tales of the Rays. Scope is deliberate: the complete user interface first (menus, quests, party, summon, shop), then Arc 1 of the story. A proof of concept already runs in an emulator.",
+      scenes:[["#10273f","#14365a","hills"],["#122c47","#10273f","stars"],["#0d2a3a","#10273f","hills"]],
+      changelog:[
+        ["UI pass","Menu wording locked (Home, Quest, Party, Enhance, Trade/Sell, Summon, Menu, Room, Multi, Recollection); test build pending."],
+        ["Proof of concept","Offline build confirmed running in an Android emulator."]
+      ],
+      install:[
+        "You need your own copy of the original Android game package and its data.",
+        "Apply the patch following the included guide; keep your existing save data intact.",
+        "Launch offline and play with an English UI."
+      ],
+      downloadNote:"In progress \u2014 download opens after the UI test build passes."
+    }
+  ];
+
+  var grid = document.getElementById("projectGrid");
+  var empty = document.getElementById("emptyState");
+  var count = document.getElementById("filterCount");
+  var detail = document.getElementById("detail");
+  var filters = { platform: "all", status: "all" };
+  var selectedId = PROJECTS[0].id;
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  function cardHTML(p){
+    var st = STATUS[p.status];
+    return '<article class="card'+(p.id===selectedId ? " selected" : "")+'" data-id="'+p.id+'">'
+      + '<div class="cart-top" aria-hidden="true"></div>'
+      + '<div class="cart-label">'
+      +   '<div class="meta-row"><span class="plat">'+esc(p.platform)+'</span>'
+      +   '<span class="badge '+st.cls+'">'+st.label+'</span></div>'
+      +   '<h3>'+esc(p.title)+'</h3>'
+      +   '<p class="kind">'+esc(p.kind)+'</p>'
+      +   '<p class="desc">'+esc(p.desc)+'</p>'
+      +   hpBar(p)
+      +   '<div class="stage"><span class="stage-text"><b>Stage</b> · '+esc(p.stage)+'</span>'
+      +   '<button class="details-btn" type="button" data-open="'+p.id+'">Details</button></div>'
+      + '</div></article>';
+  }
+
+  function renderGrid(){
+    var visible = PROJECTS.filter(function(p){
+      return (filters.platform === "all" || p.platform === filters.platform)
+          && (filters.status === "all" || p.status === filters.status);
+    });
+    grid.innerHTML = visible.map(cardHTML).join("");
+    empty.classList.toggle("show", visible.length === 0);
+    count.innerHTML = "Showing <b>" + visible.length + "</b> of <b>" + PROJECTS.length + "</b> projects";
+  }
+
+  function renderDetail(p){
+    var st = STATUS[p.status];
+    var shots = p.scenes.map(function(s, i){
+      return '<div class="shot" role="img" aria-label="Stylised screenshot placeholder '+(i+1)+' for '+esc(p.title)+'">'
+        + scene(s[0], s[1], s[2])
+        + '<span class="shot-tag">SCREENSHOT PLACEHOLDER</span></div>';
+    }).join("");
+    var log = p.changelog.map(function(c){
+      return '<li><span class="ver">'+esc(c[0])+'</span><p>'+esc(c[1])+'</p></li>';
+    }).join("");
+    var steps = p.install.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join("");
+    var dlLabel = p.status === "ready" ? "Download — coming soon"
+                : p.status === "testing" ? "Download — in testing"
+                : "Download — in progress";
+    detail.innerHTML =
+        '<div class="detail-head">'
+      +   '<div class="meta-row"><span class="plat">'+esc(p.platform)+'</span>'
+      +   '<span class="badge '+st.cls+'">'+st.label+'</span>'
+      +   '<span class="plat">'+esc(p.stage)+'</span></div>'
+      +   '<h3>'+esc(p.title)+'</h3>'
+      +   '<p class="kind">'+esc(p.kind)+'</p>'
+      +   '<p class="desc">'+esc(p.long)+'</p>' + hpBar(p)
+      + '</div>'
+      + '<div class="gallery">'+shots+'</div>'
+      + '<div class="detail-cols">'
+      +   '<div><h4>Changelog</h4><ul class="changelog">'+log+'</ul></div>'
+      +   '<div><h4>How to install</h4><ol class="install">'+steps+'</ol>'
+      +     '<div class="download-box"><p class="dl-title">'+FLOPPY+' Patch download</p>'
+      +     '<p>'+esc(p.downloadNote)+' Patches are free xdelta files only \u2014 bring your own copy of the game; no ROMs are provided.</p>'
+      +     '<button class="btn disabled" type="button" disabled aria-disabled="true">'+dlLabel+'</button>'
+      +     '</div></div>'
+      + '</div>';
+  }
+
+  function openProject(id, scroll){
+    var p = PROJECTS.filter(function(x){ return x.id === id; })[0];
+    if(!p) return;
+    selectedId = id;
+    renderGrid();
+    renderDetail(p);
+    if(scroll){
+      detail.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  document.addEventListener("click", function(e){
+    var chip = e.target.closest("[data-filter-type]");
+    if(chip){
+      var type = chip.getAttribute("data-filter-type");
+      filters[type] = chip.getAttribute("data-filter");
+      var group = document.querySelectorAll('[data-filter-type="'+type+'"]');
+      group.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      renderGrid();
+      return;
+    }
+    var opener = e.target.closest("[data-open]");
+    if(opener){
+      openProject(opener.getAttribute("data-open"), true);
+    }
+  });
+
+  /* featured artwork */
+  var feat = document.querySelector('[data-scene="guardian"]');
+  if(feat){
+    feat.innerHTML = scene("#0a1e36", "#10273f", "hills")
+      + '<span class="shot-tag">ARTWORK PLACEHOLDER \u2014 SCREENSHOTS AT RELEASE</span>';
+  }
+
+  renderGrid();
+  renderDetail(PROJECTS[0]);
+})();
+</script>
+</body>
+</html>
