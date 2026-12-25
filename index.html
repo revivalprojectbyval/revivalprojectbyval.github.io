@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Revival Project by Val — Fan Translations &amp; Preservation Mods</title>
-<meta name="description" content="Unofficial fan translations and quality-of-life mods that bring overlooked games back to life. Free xdelta patches only — no ROMs." />
+<title>Revival Project by Val: Fan Translations and QoL Mods</title>
+<meta name="description" content="Unofficial fan translations and quality-of-life mods for overlooked games. Free xdelta patches only, no ROMs." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=VT323&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- Pixelify Sans + VT323 carry the pixel-game identity; Archivo keeps body text readable. -->
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=VT323&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#050a14; --bg2:#081426; --panel:#0f2036; --panel2:#0b1a2e;
@@ -32,21 +33,19 @@
     margin:0; background-color:var(--bg); color:var(--ink);
     font-family:"Archivo",system-ui,sans-serif; font-size:16px; line-height:1.6;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    /* Owner-chosen identity: black to light-blue night gradient, plus a faint
+       16px checker that reads as pixel dithering. No radial glow orbs. */
     background-image:
-      radial-gradient(1100px 560px at 50% -200px, rgba(88,170,220,.3), transparent 65%),
-      radial-gradient(760px 460px at 92% 18%, rgba(70,140,200,.18), transparent 62%),
-      radial-gradient(820px 520px at 4% 42%, rgba(56,130,180,.16), transparent 62%),
       repeating-conic-gradient(rgba(125,199,232,.045) 0% 25%, transparent 0% 50%),
       linear-gradient(180deg,#04070f 0%,#081426 34%,#0d2440 68%,#060d1a 100%);
-    background-size:auto,auto,auto,16px 16px,auto;
-    background-attachment:fixed;
+    background-size:16px 16px,auto;
   }
   ::selection{background:rgba(125,199,232,.4)}
-  a{color:var(--gold-bright)}
-  button{font:inherit; cursor:pointer; min-height:40px}
+  a{color:var(--gold-bright); cursor:pointer}
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:disabled{cursor:not-allowed}
   button:focus-visible,a:focus-visible{outline:3px dashed var(--gold); outline-offset:3px}
   .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
-  .mono{font-family:"IBM Plex Mono",monospace}
   .display{font-family:"Pixelify Sans",sans-serif}
   .pix{font-family:"VT323",monospace}
   img,svg{image-rendering:pixelated}
@@ -54,7 +53,7 @@
   /* ---------- nav : RPG window bar ---------- */
   header.nav{
     position:sticky; top:0; z-index:50;
-    background:rgba(6,13,24,.92); backdrop-filter:blur(8px);
+    background:#060d18;
     border-bottom:3px solid var(--frame);
     box-shadow:0 4px 0 rgba(56,130,180,.3);
   }
@@ -63,14 +62,14 @@
   .brand{order:1; min-width:0}
   .lang-wrap{order:2; margin-left:auto}
   nav.links{order:3; flex:1 1 100%; margin-left:0; justify-content:flex-end}
-  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); min-height:40px}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); min-height:44px}
   .brand svg{flex:none; width:30px; height:25px}
   .brand .b-name{font-family:"Pixelify Sans",sans-serif; font-weight:700; letter-spacing:.06em; font-size:17px; line-height:1.1}
   .brand .b-sub{font-family:"VT323",monospace; font-size:16px; letter-spacing:.28em; color:var(--pink-deep); text-transform:uppercase; line-height:1}
   nav.links{margin-left:auto; display:flex; gap:4px; flex-wrap:wrap}
   nav.links a{
     color:var(--ink-soft); text-decoration:none; font-family:"Pixelify Sans",sans-serif;
-    font-size:15px; font-weight:600; padding:9px 12px; min-height:40px;
+    font-size:15px; font-weight:600; padding:9px 12px; min-height:44px;
     display:inline-flex; align-items:center; border:2px solid transparent;
   }
   nav.links a::before{content:"\25B6"; font-size:9px; margin-right:6px; opacity:0; color:var(--pink-deep)}
@@ -84,7 +83,7 @@
   }
   .lang-toggle{
     display:inline-flex; flex:none; border:4px solid #7cc7e8; background:#081c33;
-    box-shadow:5px 5px 0 rgba(125,199,232,.55), 0 0 18px rgba(125,199,232,.35);
+    box-shadow:5px 5px 0 rgba(125,199,232,.55);
   }
   .lang-toggle button{
     background:#0d2a47; border:none; color:#d8f0fd; min-height:54px; padding:12px 24px;
@@ -116,7 +115,7 @@
     .lang-toggle{flex:1}
     .lang-toggle button{flex:1; min-height:56px; padding:12px 10px; font-size:21px}
     nav.links{order:3; width:100%; margin-left:0}
-    nav.links a{padding:8px 7px; font-size:13.5px; min-height:38px}
+    nav.links a{padding:8px 7px; font-size:14px; min-height:44px}
     nav.links a::before{display:none}
     nav.links a:first-child{padding-left:0}
   }
@@ -131,21 +130,7 @@
   .pixel-scene svg{display:block; width:100%; height:auto}
   .press-start{
     font-family:"VT323",monospace; font-size:23px; letter-spacing:.3em; text-transform:uppercase;
-    color:var(--pink-deep); margin:20px 0 0; padding-left:.3em;
-    animation:blink 1.3s steps(1) infinite;
-  }
-  @keyframes blink{50%{opacity:.2}}
-  .hero .rule{display:flex; align-items:center; gap:14px; justify-content:center; margin:14px auto 18px; max-width:520px}
-  .hero .rule::before,.hero .rule::after{
-    content:""; height:8px; flex:1;
-    background:repeating-conic-gradient(rgba(125,199,232,.4) 0% 25%, transparent 0% 50%);
-    background-size:8px 8px;
-  }
-  .hero .rule span{font-family:"VT323",monospace; color:var(--sage-deep); font-size:19px; letter-spacing:.22em; text-transform:uppercase; white-space:nowrap}
-  @media (max-width:560px){
-    .hero .rule{gap:10px}
-    .hero .rule::before,.hero .rule::after{flex:0 1 28px}
-    .hero .rule span{font-size:15px; letter-spacing:.06em; white-space:normal; text-align:center}
+    color:var(--pink-deep); margin:20px 0 18px; padding-left:.3em;
   }
   h1{
     font-family:"Pixelify Sans",sans-serif; font-weight:700; margin:0 auto; max-width:820px;
@@ -170,15 +155,6 @@
   .btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 rgba(56,130,180,.45)}
   .btn.solid{background:linear-gradient(135deg,#2b6ea6,#1a4a73); color:#f2f9fd; border-color:#7cc7e8}
   .btn.solid:hover{background:linear-gradient(135deg,#3580bd,#205a86)}
-  .hero-stats{
-    display:flex; justify-content:center; flex-wrap:wrap; margin:44px auto 0; max-width:700px;
-    border:3px solid var(--frame); background:rgba(13,30,50,.9); box-shadow:var(--pix-shadow);
-  }
-  .hero-stats div{flex:1 1 150px; padding:14px 10px 12px}
-  .hero-stats div+div{border-left:2px dashed var(--line-soft)}
-  @media (max-width:560px){ .hero-stats div{flex:1 1 40%} .hero-stats div:nth-child(3){border-left:none} }
-  .hero-stats b{display:block; font-family:"Pixelify Sans",sans-serif; font-size:27px; color:var(--sage-deep); font-weight:700; line-height:1.15}
-  .hero-stats span{font-family:"VT323",monospace; font-size:17px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
 
   /* ---------- sections ---------- */
   section{padding:52px 0 8px}
@@ -248,7 +224,7 @@
   .filter-group .fg-label{font-family:"VT323",monospace; font-size:19px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-right:2px}
   .chip{
     background:var(--panel); border:2px solid var(--line); color:var(--ink-soft);
-    padding:7px 15px; font-family:"Pixelify Sans",sans-serif; font-size:14.5px; font-weight:600; min-height:42px;
+    padding:7px 15px; font-family:"Pixelify Sans",sans-serif; font-size:14.5px; font-weight:600; min-height:44px;
     box-shadow:3px 3px 0 rgba(30,80,130,.55);
     transition:transform .08s, box-shadow .08s, background .12s, border-color .12s;
   }
@@ -269,6 +245,9 @@
     box-shadow:var(--pix-shadow-soft);
     transition:border-color .15s, transform .1s, box-shadow .1s;
   }
+  /* Cartridge shape is the identity; the one released patch gets the ready
+     colour on its frame so hierarchy comes from real status, not decoration. */
+  .card[data-status="ready"]{border-color:var(--ready)}
   .card:hover{border-color:var(--sage-deep); transform:translate(-2px,-2px); box-shadow:7px 7px 0 rgba(56,130,180,.45)}
   .card.selected{border-color:var(--sage-deep); box-shadow:7px 7px 0 rgba(125,199,232,.5)}
   .card.selected::after{
@@ -305,7 +284,7 @@
   .stage-text b{font-family:"VT323",monospace; font-size:17px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft)}
   .details-btn{
     background:var(--sage-tint); border:3px solid var(--sage-deep); color:var(--sage-deep);
-    padding:7px 16px; font-family:"Pixelify Sans",sans-serif; font-weight:600; font-size:15px; min-height:42px;
+    padding:7px 16px; font-family:"Pixelify Sans",sans-serif; font-weight:600; font-size:15px; min-height:44px;
     box-shadow:3px 3px 0 rgba(56,130,180,.45);
     transition:transform .08s, box-shadow .08s, background .12s;
   }
@@ -359,25 +338,26 @@
   .download-box .dl-title{font-family:"Pixelify Sans",sans-serif; font-weight:700; font-size:17px; margin:0 0 6px; display:flex; align-items:center; gap:10px}
   .download-box p{color:var(--muted); font-size:13.5px; margin:0 0 14px}
   .download-box .btn{width:100%;justify-content:center}
-  .btn.disabled,.btn[disabled]{opacity:.6; cursor:not-allowed; border-style:dashed; width:100%; justify-content:center; box-shadow:none}
-  .btn.disabled::before{display:none}
-  .btn.disabled:hover{background:var(--panel); transform:none; box-shadow:none}
-
-  /* ---------- how it works ---------- */
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
-  @media (max-width:820px){ .steps{grid-template-columns:1fr} }
-  .step{border:3px solid #2f5f86; padding:24px; background:rgba(13,30,50,.92); box-shadow:var(--pix-shadow-soft)}
-  .step .num{
-    font-family:"Pixelify Sans",sans-serif; font-size:22px; font-weight:700; color:var(--sage-deep);
-    display:inline-flex; align-items:center; justify-content:center; width:52px; height:44px;
-    background:var(--sage-tint); border:3px solid var(--sage-deep); box-shadow:3px 3px 0 rgba(56,130,180,.45);
+  .dl-status{
+    margin:0; padding:11px 16px; text-align:center;
+    border:3px dashed var(--line); color:var(--muted);
+    font-family:"Pixelify Sans",sans-serif; font-weight:600; font-size:15px;
   }
-  .step:nth-child(2) .num{background:var(--sky-tint); border-color:var(--sky-deep); color:var(--sky-deep)}
-  .step:nth-child(3) .num{background:var(--peach-tint); border-color:var(--peach-deep); color:var(--peach-deep)}
-  .step h3{font-family:"Pixelify Sans",sans-serif; font-size:18px; margin:14px 0 8px; font-weight:700}
-  .step p{color:var(--ink-soft); font-size:14.5px; margin:0}
-  .step code{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--sage-deep);
+
+  /* ---------- how patching works: a plain numbered list, because the
+     real process is three sequential steps and nothing more ---------- */
+  .steps{list-style:none; margin:0; padding:0; max-width:820px}
+  .step{display:grid; grid-template-columns:56px 1fr; gap:6px 18px; padding:20px 4px; border-top:2px dashed var(--line-soft)}
+  .step:first-child{border-top:none; padding-top:6px}
+  .step .num{
+    grid-row:span 2; font-family:"VT323",monospace; font-size:30px; line-height:1;
+    color:var(--sage-deep); padding-top:2px;
+  }
+  .step h3{font-family:"Pixelify Sans",sans-serif; font-size:18px; margin:0; font-weight:700}
+  .step p{color:var(--ink-soft); font-size:15px; margin:0; max-width:640px}
+  .step code{font-family:ui-monospace,monospace; font-size:13px; color:var(--sage-deep);
     background:var(--sage-tint); padding:1px 6px; border:1px solid var(--sage)}
+  @media (max-width:560px){ .step{grid-template-columns:40px 1fr; gap:4px 12px} }
 
   /* ---------- about / support ---------- */
   .two-col{display:grid; grid-template-columns:1.3fr 1fr; gap:22px}
@@ -388,8 +368,7 @@
   .panel p:last-child{margin-bottom:0}
   .support{text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--pink-tint); border-color:var(--pink)}
   .support .cup{margin-bottom:8px}
-  .support .btn{margin-top:14px; width:auto}
-  .support .btn.disabled:hover{background:var(--panel)}
+  .support .support-soon{font-family:"VT323",monospace; font-size:19px; letter-spacing:.08em; color:var(--sage-deep); margin-top:14px}
 
   /* ---------- footer ---------- */
   footer{margin-top:68px; background:linear-gradient(180deg,rgba(10,26,46,.75),rgba(6,13,24,.9))}
@@ -414,7 +393,7 @@
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Revival Project by Val — home">
+    <a class="brand" href="#top" aria-label="Revival Project by Val, home">
       <svg width="30" height="25" viewBox="0 0 48 40" shape-rendering="crispEdges" aria-hidden="true"><rect x="10.5" y="8.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="8.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="8.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="33.0" y="8.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="6.0" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="10.5" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="33.0" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="37.5" y="12.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="6.0" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="10.5" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="33.0" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="37.5" y="17.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="10.5" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="33.0" y="21.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="15.0" y="26.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="26.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="26.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="28.5" y="26.0" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="19.5" y="30.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="24.0" y="30.5" width="4.5" height="4.5" fill="#7cc7e8"/><rect x="38" y="2" width="4" height="4" fill="#a8d8f0"/><rect x="36" y="4" width="8" height="4" fill="#a8d8f0"/><rect x="38" y="8" width="4" height="4" fill="#a8d8f0"/><rect x="2" y="0" width="4" height="4" fill="#3f83b5"/><rect x="0" y="2" width="8" height="4" fill="#3f83b5"/><rect x="2" y="6" width="4" height="4" fill="#3f83b5"/></svg>
       <span>
         <span class="b-name">REVIVAL PROJECT</span><br />
@@ -483,22 +462,15 @@
     </svg>
   </div>
   <p class="press-start" aria-hidden="true">Press Start</p>
-    <div class="rule"><span data-i18n="heroRule">Fan translation · Preservation · Mods</span></div>
     <h1 data-i18n="heroH1">Games left behind,<br /><em>brought back to life.</em></h1>
     <p class="lede" data-i18n="heroLede">
-      Revival Project is a small, unofficial workshop translating and restoring
-      overlooked games — so the stories that never left Japan, and the classics
-      that deserve a second run, can be played by everyone.
+      Fan translations and quality-of-life mods for games that never left
+      Japan, plus a few classics that deserved better. Five projects for
+      PS1 and PS Vita, all free, all patch files only.
     </p>
     <div class="hero-cta">
-      <a class="btn solid" href="#projects" data-i18n="ctaBrowse">Browse the projects</a>
-      <a class="btn" href="#how" data-i18n="ctaHow">How patching works</a>
-    </div>
-    <div class="hero-stats" aria-label="Project summary">
-      <div><b>5</b><span data-i18n="statProjects">Projects</span></div>
-      <div><b>2</b><span data-i18n="statPlatforms">Platforms</span></div>
-      <div><b>xdelta</b><span data-i18n="statPatches">Patches only</span></div>
-      <div><b data-i18n="statFree">Free</b><span data-i18n="statAlways">Always</span></div>
+      <a class="btn solid" href="#projects" data-i18n="ctaBrowse">See the 5 projects</a>
+      <a class="btn" href="#how" data-i18n="ctaHow">How to apply a patch</a>
     </div>
   </div>
 
@@ -506,15 +478,15 @@
   <section id="featured" aria-labelledby="featured-h">
     <div class="sec-head">
       <h2 id="featured-h" data-i18n="featH">Featured project</h2>
-      <span class="sec-note" data-i18n="featNote">The current flagship — in active testing</span>
+      <span class="sec-note" data-i18n="featNote">The one getting the most work right now, still in testing</span>
     </div>
     <div class="sec-rule"></div>
     <article class="featured">
-      <div class="shot" data-scene="guardian" role="img" aria-label="Guardian's Crusade QoL screenshot — world map with place names"></div>
+      <div class="shot" data-scene="guardian"></div>
       <div class="featured-body">
         <p class="eyebrow" data-i18n="featEyebrow">PlayStation · Quality-of-life mod</p>
-        <h3>Guardian&rsquo;s Crusade — QoL</h3>
-        <p class="sub" data-i18n="featSub">A modernised second run for a PS1 cult classic</p>
+        <h3>Guardian&rsquo;s Crusade: QoL</h3>
+        <p class="sub" data-i18n="featSub">The PS1 RPG, with the conveniences it always needed</p>
         <p class="desc" data-i18n="featDesc">
           Everything the original almost had: fast travel between all 22 inns,
           categorised Living Toys with a gentle glow on hidden spots, a world map
@@ -559,7 +531,7 @@
     <p class="filter-count" id="filterCount" aria-live="polite"></p>
 
     <div class="grid" id="projectGrid"></div>
-    <div class="empty" id="emptyState" data-i18n="emptyState">No projects match that combination yet — try clearing a filter.</div>
+    <div class="empty" id="emptyState" data-i18n="emptyState">Nothing matches that filter. Try clearing one.</div>
 
     <!-- detail panel -->
     <article class="detail" id="detail" aria-live="polite"></article>
@@ -568,27 +540,27 @@
   <!-- ================= HOW ================= -->
   <section id="how" aria-labelledby="how-h">
     <div class="sec-head">
-      <h2 id="how-h" data-i18n="howH">How patching works</h2>
-      <span class="sec-note" data-i18n="howNote">You bring your own copy of the game — we only ship the difference</span>
+      <h2 id="how-h" data-i18n="howH">How to apply a patch</h2>
+      <span class="sec-note" data-i18n="howNote">Your game, our patch file. Nothing else changes hands.</span>
     </div>
     <div class="sec-rule"></div>
-    <div class="steps">
-      <div class="step">
-        <div class="num">01</div>
+    <ol class="steps">
+      <li class="step">
+        <div class="num" aria-hidden="true">1</div>
         <h3 data-i18n="step1H">Start from your own copy</h3>
-        <p data-i18n="step1P">Every project lists the exact original release it targets. Dump or use your own legally obtained copy of that version — nothing here includes game data.</p>
-      </div>
-      <div class="step">
-        <div class="num">02</div>
+        <p data-i18n="step1P">Each project names the exact release it targets. Use your own legally obtained copy of that version. No game data is included here.</p>
+      </li>
+      <li class="step">
+        <div class="num" aria-hidden="true">2</div>
         <h3 data-i18n="step2H">Apply the xdelta patch</h3>
-        <p data-i18n="step2P">Downloads are small <code>.xdelta</code> files. Apply one to your copy with a free patcher such as Delta Patcher or xdelta3, following the steps on each project page.</p>
-      </div>
-      <div class="step">
-        <div class="num">03</div>
-        <h3 data-i18n="step3H">Play it your way</h3>
-        <p data-i18n="step3P">Run the patched result on original hardware with a flashcart / CFW setup, or in your emulator of choice. Each project notes where it was tested.</p>
-      </div>
-    </div>
+        <p data-i18n="step2P">Downloads are small <code>.xdelta</code> files. Apply one to your copy with Delta Patcher or xdelta3, following the steps listed under each project.</p>
+      </li>
+      <li class="step">
+        <div class="num" aria-hidden="true">3</div>
+        <h3 data-i18n="step3H">Play it</h3>
+        <p data-i18n="step3P">Run the patched result on original hardware with a flashcart or CFW setup, or in an emulator. Each project notes where it was tested.</p>
+      </li>
+    </ol>
   </section>
 
   <!-- ================= ABOUT / SUPPORT ================= -->
@@ -601,30 +573,30 @@
       <div class="panel">
         <h3 data-i18n="aboutH3">Why &ldquo;Revival&rdquo;?</h3>
         <p data-i18n="aboutP1">
-          Some games never got a translation. Some got one, then quietly disappeared
-          from shelves and storefronts. Revival Project by Val exists for both:
-          careful fan translations, preservation-minded fixes, and quality-of-life
-          mods that respect the original work.
+          Some games never got an English release. Some got one, then vanished
+          from shelves and storefronts. Revival Project by Val works on both:
+          fan translations for the first group, fixes and quality-of-life mods
+          for the second.
         </p>
         <p data-i18n="aboutP2">
-          Every project is tested on real hardware or a faithful emulator before it
-          is marked ready, and nothing is released until it survives a fresh boot —
-          not just a savestate. Work happens in the open, one build at a time.
+          Nothing here is marked ready until it has been tested on real hardware
+          or an accurate emulator, booting from scratch rather than from a
+          savestate. Progress is posted as it happens, one build at a time.
         </p>
         <p data-i18n="aboutP3">
-          This page is the project&rsquo;s public shelf: status, changelogs, and —
-          once each build is approved — its patch download.
+          This page lists each project&rsquo;s status and changelog. When a build
+          passes testing, its patch download appears here too.
         </p>
       </div>
       <div class="panel support" id="support">
         <svg class="cup" width="42" height="35" viewBox="0 0 56 44" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="4" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="4" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="4" width="6" height="6" fill="#7cc7e8"/><rect x="40" y="4" width="6" height="6" fill="#7cc7e8"/><rect x="4" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="10" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="40" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="46" y="10" width="6" height="6" fill="#7cc7e8"/><rect x="4" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="10" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="40" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="46" y="16" width="6" height="6" fill="#7cc7e8"/><rect x="10" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="40" y="22" width="6" height="6" fill="#7cc7e8"/><rect x="16" y="28" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="28" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="28" width="6" height="6" fill="#7cc7e8"/><rect x="34" y="28" width="6" height="6" fill="#7cc7e8"/><rect x="22" y="34" width="6" height="6" fill="#7cc7e8"/><rect x="28" y="34" width="6" height="6" fill="#7cc7e8"/><rect x="14" y="12" width="6" height="6" fill="#122c47"/></svg>
-        <h3 data-i18n="supportH3">Support the workshop</h3>
+        <h3 data-i18n="supportH3">Support the project</h3>
         <p data-i18n="supportP">
-          Patches are free, always. If a revived game made your week, a coffee
-          helps cover testing hardware, hosting, and long nights in a hex editor.
+          The patches stay free either way. If one of these games made your
+          week, a coffee helps cover testing hardware and hosting.
         </p>
-        <button class="btn disabled" type="button" disabled aria-disabled="true" data-i18n="kofiBtn">Ko-fi — coming soon</button>
-        <p style="font-size:13px;color:var(--muted);margin-top:10px" data-i18n="supportNote">Support link opens with the first public release.</p>
+        <p class="support-soon" data-i18n="kofiBtn">Ko-fi: coming soon</p>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px" data-i18n="supportNote">The support link opens with the first public release.</p>
       </div>
     </div>
   </section>
@@ -637,7 +609,7 @@
       effort and is not affiliated with or endorsed by the original publishers or
       rights holders. All game titles and trademarks belong to their respective owners.
       Patches are distributed <b>free of charge</b> as <b>xdelta files only</b> and contain
-      no copyrighted game data — <b>no ROMs or ISOs are provided</b>. You must supply your
+      no copyrighted game data. <b>No ROMs or ISOs are provided.</b> You must supply your
       own legally obtained copy of each game. If you enjoy a revived title, please
       support the original creators where you can.
     </div>
@@ -658,7 +630,8 @@
     progress: { label: "In progress", cls: "progress" }
   };
 
-  /* Stylised placeholder scenes (inline SVG) — swapped for real screenshots at release. */
+  /* Placeholder pixel scenes for projects without public screenshots yet.
+     They are labelled as placeholders on the page, never passed off as shots. */
   var sceneSeq = 0;
   function pxCloud(x,y,u){
     return '<rect x="'+(x+2*u)+'" y="'+y+'" width="'+(4*u)+'" height="'+u+'" fill="#1e4066" opacity=".95"/>'
@@ -735,12 +708,12 @@
   var PROJECTS = [
     {
       id:"guardians-crusade",
-      title:"Guardian\u2019s Crusade \u2014 QoL",
+      title:"Guardian\u2019s Crusade: QoL",
       platform:"PS1", status:"testing",
       kind:"Quality-of-life mod",
       stage:"QoL build in QA",
-      desc:"A modernised second run for the PS1 cult classic: fast travel between all 22 inns, categorised Living Toys, a named world map with minimap cone, a chest tracker, and a visible Love / Fear meter for your little companion.",
-      long:"Guardian\u2019s Crusade deserved more love than it got. This quality-of-life mod keeps the original game intact and layers on the conveniences a modern playthrough expects: fast travel between all 22 inns, Living Toys sorted into categories with a soft glow on hidden spots, a world map with place names and a minimap cone, a chest tracker, and a Baby affection HUD showing Love and Fear. The QoL build is currently in testing; it will be released only after it passes on real setups, not savestates.",
+      desc:"The PS1 RPG with the conveniences it always needed: fast travel between all 22 inns, Living Toys sorted into categories, a world map with place names and a minimap cone, a chest tracker, and a visible Love / Fear meter for Baby.",
+      long:"Guardian\u2019s Crusade deserved more attention than it got. This mod leaves the original game alone and adds what a playthrough today expects: fast travel between all 22 inns, Living Toys sorted into categories with a soft glow on hidden spots, a world map with place names and a minimap cone, a chest tracker, and a Baby HUD showing Love and Fear. The build is in testing now and ships only after it passes on real setups, booting from scratch.",
       scenes:[["#0a1e36","#10273f","hills","QoL \u00b7 Fast travel between inns",GUARDIAN_SHOTS[0]],["#122c47","#14365a","stars","QoL \u00b7 Living Toys, sorted by category",GUARDIAN_SHOTS[1]],["#10273f","#10273f","hills","QoL \u00b7 World map, place names & cone",GUARDIAN_SHOTS[2]],["#0d2440","#122c47","stars","QoL \u00b7 Baby HUD & minimap",GUARDIAN_SHOTS[3]],["#10273f","#14365a","city","QoL \u00b7 Chest tracker toast",GUARDIAN_SHOTS[4]],["#122c47","#10273f","hills","QoL \u00b7 Living Toy glow",GUARDIAN_SHOTS[5]]],
       changelog:[
         ["QoL build","Fast travel, world map and minimap cone verified on fresh boot. Testing in progress."],
@@ -752,16 +725,16 @@
         "Apply the xdelta patch to the .bin with Delta Patcher or xdelta3.",
         "Play the patched image in your emulator of choice or on hardware. Start from a fresh boot for the first session."
       ],
-      downloadNote:"In testing \u2014 the public xdelta will appear here once QA passes."
+      downloadNote:"In testing. The public xdelta appears here once QA passes."
     },
     {
       id:"tomarunner",
-      title:"Tomarunner \u2014 English Patch",
+      title:"Tomarunner: English Patch",
       platform:"PS1", status:"ready",
       kind:"Fan translation",
       stage:"Available \u00b7 v1.0",
-      desc:"The frantic PS1 runner, fully in English. Version 1.0 is available now as a free xdelta patch.",
-      long:"A small game with a big heart and a lot of text hiding in odd places. Version 1.0 is available now: download the xdelta patch below and apply it to your own copy of the original Japanese release.",
+      desc:"The frantic PS1 runner, in English. Version 1.0 is out now as a free xdelta patch.",
+      long:"A small game with text hiding in odd places. Version 1.0 is out: download the xdelta patch below and apply it to your own copy of the original Japanese release.",
       scenes:[["#0d2440","#0a1e36","city"],["#10273f","#10273f","hills"],["#14365a","#122c47","city"]],
       changelog:[
         ["v1.0","English patch released as a free xdelta download."],
@@ -772,17 +745,17 @@
         "Apply the xdelta patch to the .bin with Delta Patcher or xdelta3.",
         "Play the patched image in your emulator of choice or on hardware."
       ],
-      downloadNote:"Available now \u2014 v1.0.",
+      downloadNote:"Out now, v1.0.",
       downloadUrl:"https://github.com/revivalprojectbyval/tomarunner-en/releases/download/v1.0/Tomarunner_EN_PatchByVal.zip",
       downloadLabel:"Download v1.0 (.zip)"
     },
     {
       id:"reco-love",
-      title:"Reco Love: Blue Ocean / Gold Beach \u2014 English Patch",
+      title:"Reco Love: Blue Ocean / Gold Beach, English Patch",
       platform:"PS Vita", status:"testing",
       kind:"Fan translation",
       stage:"Gold Beach hardware-passed \u00b7 final checks",
-      desc:"English patches for the Vita\u2019s sun-soaked Reco Love pair \u2014 Blue Ocean and Gold Beach \u2014 building on the community translation with new dialogue work, fixes and DLC support. Gold Beach already boots and plays on real hardware.",
+      desc:"English patches for both Reco Love games on Vita, Blue Ocean and Gold Beach. Built on the community translation, with new dialogue, fixes and DLC support. Gold Beach already boots and plays on real hardware.",
       long:"Covering both Reco Love editions, Blue Ocean and Gold Beach, with Gold Beach furthest along: built on the existing community English basis, with original dialogue translation filling the gaps, a choice-display fix, and translated DLC. The Gold Beach patch has passed on real Vita hardware; a few final checks (including a gauge fix and the remaining Free Reco screens) are still being verified before a public release.",
       scenes:[["#0a1e36","#10273f","sea"],["#0d2440","#0a1e36","sea"],["#10273f","#10273f","sea"]],
       changelog:[
@@ -792,13 +765,13 @@
       install:[
         "You need your own copy of Reco Love: Blue Ocean or Gold Beach (Gold Beach: PCSG00782) on a CFW Vita or in Vita3K.",
         "Install the patch files via rePatch / your emulator\u2019s mod folder, as detailed in the release notes.",
-        "Launch the game \u2014 the Japanese title logo is kept, everything else reads in English."
+        "Launch the game. The Japanese title logo stays, everything else reads in English."
       ],
-      downloadNote:"In testing \u2014 download opens after the final hardware checks."
+      downloadNote:"In testing. The download opens after the final hardware checks."
     },
     {
       id:"dream-c-club",
-      title:"Dream C Club Zero Portable \u2014 English Patch",
+      title:"Dream C Club Zero Portable: English Patch",
       platform:"PS Vita", status:"ready",
       kind:"Fan translation",
       stage:"v4.0.1 \u00b7 hardware-confirmed",
@@ -808,23 +781,23 @@
       changelog:[
         ["v4.0.1","Current release basis (game v1.04), hardware-confirmed."],
         ["DLC complete","All 84 downloadable DLC items translated."],
-        ["From scratch","Full English translation built from the ground up, fitted to the original UI space."]
+        ["From scratch","Translated from zero and fitted to the space the original UI allows."]
       ],
       install:[
         "You need your own copy of Dream C Club Zero Portable (PCSG00026), updated to v1.04, on a CFW Vita or in Vita3K.",
         "Install the patch via rePatch / your emulator\u2019s mod folder, following the release notes for DLC order.",
         "Launch and enjoy the club in English."
       ],
-      downloadNote:"Ready \u2014 public download opens with the site launch."
+      downloadNote:"Ready. The public download opens with the site launch."
     },
     {
       id:"saekano",
-      title:"Saekano: Blessing Flowers \u2014 English Patch",
+      title:"Saekano: Blessing Flowers, English Patch",
       platform:"PS Vita", status:"testing",
       kind:"Fan translation",
       stage:"Font test in progress",
-      desc:"The Saekano visual novel on Vita, in English. The patch boots and enters the game on hardware; the final font is being chosen so every line sits perfectly.",
-      long:"A from-scratch English patch that already boots into the game on real hardware. The remaining work is typography: two candidate fonts are being compared on device so dialogue never clips and the text keeps its character.",
+      desc:"The Saekano visual novel on Vita, in English. The patch boots and enters the game on hardware. The last job is picking the final font so no line gets clipped.",
+      long:"Translated from scratch, and it already boots into the game on a real Vita. What is left is the font: two candidates are being compared on the device so dialogue never clips and still reads well.",
       scenes:[["#0d2440","#122c47","stars"],["#10273f","#10273f","hills"],["#122c47","#101f3a","stars"]],
       changelog:[
         ["Font test","Two font builds (full Noto transplant vs. M PLUS) under hardware comparison."],
@@ -835,7 +808,7 @@
         "Install the patch via rePatch / your emulator\u2019s mod folder, as detailed in the release notes.",
         "Launch the game and read in English."
       ],
-      downloadNote:"In testing \u2014 download opens once the font is locked."
+      downloadNote:"In testing. The download opens once the font is picked."
     }
   ];
 
@@ -843,20 +816,17 @@
   /* ---------- i18n : English (default) / Bahasa Indonesia ---------- */
   var I18N = {
     en: {
-      docTitle: "Revival Project by Val \u2014 Fan Translations & Preservation Mods",
-      docDesc: "Unofficial fan translations and quality-of-life mods that bring overlooked games back to life. Free xdelta patches only \u2014 no ROMs.",
-      navFeatured: "Featured", navProjects: "Projects", navHow: "How patching works",
+      docTitle: "Revival Project by Val: Fan Translations and QoL Mods",
+      docDesc: "Unofficial fan translations and quality-of-life mods for overlooked games. Free xdelta patches only, no ROMs.",
+      navFeatured: "Featured", navProjects: "Projects", navHow: "How to apply a patch",
       navAbout: "About", navSupport: "Support",
-      heroRule: "Fan translation \u00b7 Preservation \u00b7 Mods",
       heroH1: "Games left behind,<br /><em>brought back to life.</em>",
-      heroLede: "Revival Project is a small, unofficial workshop translating and restoring overlooked games \u2014 so the stories that never left Japan, and the classics that deserve a second run, can be played by everyone.",
-      ctaBrowse: "Browse the projects", ctaHow: "How patching works",
-      statProjects: "Projects", statPlatforms: "Platforms", statPatches: "Patches only",
-      statFree: "Free", statAlways: "Always",
-      featH: "Featured project", featNote: "The current flagship \u2014 in active testing",
+      heroLede: "Fan translations and quality-of-life mods for games that never left Japan, plus a few classics that deserved better. Five projects for PS1 and PS Vita, all free, all patch files only.",
+      ctaBrowse: "See the 5 projects", ctaHow: "How to apply a patch",
+      featH: "Featured project", featNote: "The one getting the most work right now, still in testing",
       featEyebrow: "PlayStation \u00b7 Quality-of-life mod",
-      featSub: "A modernised second run for a PS1 cult classic",
-      featDesc: "Everything the original almost had: fast travel between all 22 inns, categorised Living Toys with a gentle glow on hidden spots, a world map with place names and a minimap cone, a chest tracker, and a little companion whose feelings you can finally see.",
+      featSub: "The PS1 RPG, with the conveniences it always needed",
+      featDesc: "Fast travel between all 22 inns, Living Toys sorted into categories with a soft glow on hidden spots, a world map with place names and a minimap cone, a chest tracker, and a HUD that shows how Baby feels.",
       featLi1: "Fast travel between all 22 inns",
       featLi2: "Living Toy categories &amp; glow, world map / minimap cone, chest tracker",
       featLi3: "Baby affection HUD with Love / Fear meters",
@@ -865,47 +835,45 @@
       projH: "All projects",
       projNote: "Filter by platform or status, then open a project for its changelog and install guide",
       filterPlatform: "Platform", filterStatus: "Status", filterAll: "All",
-      emptyState: "No projects match that combination yet \u2014 try clearing a filter.",
-      howH: "How patching works",
-      howNote: "You bring your own copy of the game \u2014 we only ship the difference",
+      emptyState: "Nothing matches that filter. Try clearing one.",
+      howH: "How to apply a patch",
+      howNote: "Your game, our patch file. Nothing else changes hands.",
       step1H: "Start from your own copy",
-      step1P: "Every project lists the exact original release it targets. Dump or use your own legally obtained copy of that version \u2014 nothing here includes game data.",
+      step1P: "Each project names the exact release it targets. Use your own legally obtained copy of that version. No game data is included here.",
       step2H: "Apply the xdelta patch",
-      step2P: "Downloads are small <code>.xdelta</code> files. Apply one to your copy with a free patcher such as Delta Patcher or xdelta3, following the steps on each project page.",
-      step3H: "Play it your way",
-      step3P: "Run the patched result on original hardware with a flashcart / CFW setup, or in your emulator of choice. Each project notes where it was tested.",
+      step2P: "Downloads are small <code>.xdelta</code> files. Apply one to your copy with Delta Patcher or xdelta3, following the steps listed under each project.",
+      step3H: "Play it",
+      step3P: "Run the patched result on original hardware with a flashcart or CFW setup, or in an emulator. Each project notes where it was tested.",
       aboutH: "About the project", aboutH3: "Why &ldquo;Revival&rdquo;?",
-      aboutP1: "Some games never got a translation. Some got one, then quietly disappeared from shelves and storefronts. Revival Project by Val exists for both: careful fan translations, preservation-minded fixes, and quality-of-life mods that respect the original work.",
-      aboutP2: "Every project is tested on real hardware or a faithful emulator before it is marked ready, and nothing is released until it survives a fresh boot \u2014 not just a savestate. Work happens in the open, one build at a time.",
-      aboutP3: "This page is the project\u2019s public shelf: status, changelogs, and \u2014 once each build is approved \u2014 its patch download.",
-      supportH3: "Support the workshop",
-      supportP: "Patches are free, always. If a revived game made your week, a coffee helps cover testing hardware, hosting, and long nights in a hex editor.",
-      kofiBtn: "Ko-fi \u2014 coming soon",
-      supportNote: "Support link opens with the first public release.",
-      disclaimer: "<b>Disclaimer.</b> Revival Project by Val is an unofficial, non-commercial fan effort and is not affiliated with or endorsed by the original publishers or rights holders. All game titles and trademarks belong to their respective owners. Patches are distributed <b>free of charge</b> as <b>xdelta files only</b> and contain no copyrighted game data \u2014 <b>no ROMs or ISOs are provided</b>. You must supply your own legally obtained copy of each game. If you enjoy a revived title, please support the original creators where you can.",
-      footTagline: "Unofficial fan translations &amp; preservation mods \u00b7 Patch by Val",
+      aboutP1: "Some games never got an English release. Some got one, then vanished from shelves and storefronts. Revival Project by Val works on both: fan translations for the first group, fixes and quality-of-life mods for the second.",
+      aboutP2: "Nothing here is marked ready until it has been tested on real hardware or an accurate emulator, booting from scratch rather than from a savestate. Progress is posted as it happens, one build at a time.",
+      aboutP3: "This page lists each project\u2019s status and changelog. When a build passes testing, its patch download appears here too.",
+      supportH3: "Support the project",
+      supportP: "The patches stay free either way. If one of these games made your week, a coffee helps cover testing hardware and hosting.",
+      kofiBtn: "Ko-fi: coming soon",
+      supportNote: "The support link opens with the first public release.",
+      disclaimer: "<b>Disclaimer.</b> Revival Project by Val is an unofficial, non-commercial fan effort and is not affiliated with or endorsed by the original publishers or rights holders. All game titles and trademarks belong to their respective owners. Patches are distributed <b>free of charge</b> as <b>xdelta files only</b> and contain no copyrighted game data. <b>No ROMs or ISOs are provided.</b> You must supply your own legally obtained copy of each game. If you enjoy a revived title, please support the original creators where you can.",
+      footTagline: "Unofficial fan translations and QoL mods \u00b7 Patch by Val",
       stageLabel: "Stage", detailsBtn: "Details",
       showing: function(a,b){ return "Showing <b>"+a+"</b> of <b>"+b+"</b> projects"; },
       changelogH: "Changelog", installH: "How to install", patchDownload: "Patch download",
-      patchNoteSuffix: " Patches are free xdelta files only \u2014 bring your own copy of the game; no ROMs are provided.",
-      dlReady: "Download \u2014 coming soon", dlTesting: "Download \u2014 in testing", dlProgress: "Download \u2014 in progress",
+      patchNoteSuffix: " Patches are free xdelta files only. Bring your own copy of the game; no ROMs are provided.",
+      dlReady: "Download: coming soon", dlTesting: "Download: in testing", dlProgress: "Download: in progress",
       dlDefault: "Download patch",
       selectedLabel: "\u25B6 SELECTED", placeholderCap: "SCREENSHOT PLACEHOLDER",
-      featuredTag: "QoL SCREENSHOT \u2014 WORLD MAP",
+      featuredTag: "QoL SCREENSHOT: WORLD MAP",
+      featuredAlt: "Guardian\u2019s Crusade QoL screenshot: world map with place names",
       progressAria: "Progress: "
     },
     id: {
-      docTitle: "Revival Project by Val \u2014 Patch Bahasa Inggris & Mod QoL Game Lama",
-      docDesc: "Patch bahasa Inggris dan mod QoL buatan fans buat game lama yang dulu kelewat. Gratis, cuma file patch xdelta \u2014 nggak ada ROM.",
+      docTitle: "Revival Project by Val: Patch Bahasa Inggris & Mod QoL Game Lama",
+      docDesc: "Patch bahasa Inggris dan mod QoL buatan fans buat game lama yang dulu kelewat. Gratis, cuma file patch xdelta, nggak ada ROM.",
       navFeatured: "Unggulan", navProjects: "Proyek", navHow: "Cara Pasang Patch",
       navAbout: "Tentang", navSupport: "Dukung",
-      heroRule: "Terjemahan fans \u00b7 Mod QoL \u00b7 Game klasik",
       heroH1: "Game lama yang terlupakan,<br /><em>kami hidupkan lagi.</em>",
-      heroLede: "Revival Project itu proyek kecil-kecilan buat nerjemahin dan ngerapiin game lama yang dulu kelewat begitu aja \u2014 biar cerita yang nggak pernah keluar dari Jepang, sama game klasik yang masih enak dimainin, bisa dinikmati siapa aja.",
-      ctaBrowse: "Lihat proyeknya", ctaHow: "Cara pasang patch",
-      statProjects: "Proyek", statPlatforms: "Platform", statPatches: "Patch aja",
-      statFree: "Gratis", statAlways: "Selamanya",
-      featH: "Proyek unggulan", featNote: "Yang lagi jadi fokus sekarang \u2014 masih dites",
+      heroLede: "Patch bahasa Inggris dan mod QoL buat game yang nggak pernah keluar dari Jepang, plus beberapa game klasik yang dulu kurang dapet perhatian. Ada 5 proyek buat PS1 dan PS Vita, semuanya gratis dan cuma file patch aja.",
+      ctaBrowse: "Lihat 5 proyeknya", ctaHow: "Cara pasang patch",
+      featH: "Proyek unggulan", featNote: "Yang lagi jadi fokus sekarang, masih dites",
       featEyebrow: "PlayStation \u00b7 Mod QoL",
       featSub: "Game PS1 klasik yang sekarang jauh lebih enak dimainin",
       featDesc: "Fitur-fitur yang dulu rasanya kurang selangkah lagi: fast travel ke 22 inn, Living Toy yang udah dikelompokin per kategori plus glow halus di spot tersembunyi, world map lengkap sama nama tempat dan cone di minimap, penanda chest, dan HUD buat ngeliat perasaan Baby.",
@@ -917,33 +885,34 @@
       projH: "Semua proyek",
       projNote: "Saring dari platform atau statusnya, terus klik proyeknya buat lihat catatan update sama cara pasangnya",
       filterPlatform: "Platform", filterStatus: "Status", filterAll: "Semua",
-      emptyState: "Nggak ada proyek yang cocok sama filter itu \u2014 coba longgarin filternya.",
+      emptyState: "Nggak ada proyek yang cocok sama filter itu. Coba longgarin filternya.",
       howH: "Cara pasang patch",
-      howNote: "Game-nya dari kamu sendiri \u2014 yang dibagikan di sini cuma file patch-nya",
+      howNote: "Game-nya dari kamu sendiri, yang dibagikan di sini cuma file patch-nya.",
       step1H: "Siapin game aslinya",
-      step1P: "Tiap proyek ditulis jelas butuh versi game yang mana. Pakai copy game milikmu sendiri ya \u2014 di sini nggak ada file game atau ROM yang dibagikan.",
+      step1P: "Tiap proyek ditulis jelas butuh versi game yang mana. Pakai copy game milikmu sendiri ya. Di sini nggak ada file game atau ROM yang dibagikan.",
       step2H: "Pasang patch xdelta-nya",
       step2P: "File yang diunduh itu kecil, formatnya <code>.xdelta</code>. Tinggal pasang ke copy game-mu pakai Delta Patcher atau xdelta3, ikutin aja langkah di tiap proyek.",
       step3H: "Tinggal main",
       step3P: "Hasilnya bisa dimainin di hardware asli pakai flashcart / CFW, atau di emulator favoritmu. Tiap proyek juga ditulis udah dites di mana aja.",
       aboutH: "Tentang", aboutH3: "Kenapa namanya &ldquo;Revival&rdquo;?",
       aboutP1: "Ada game yang nggak pernah dapet versi bahasa Inggris. Ada juga yang sempat rilis, terus pelan-pelan hilang dari toko dan susah dicari lagi. Revival Project by Val ngerjain dua-duanya: nerjemahin game yang kelewat, ngerapiin yang udah susah diakses, dan nambahin fitur QoL tanpa ngerusak rasa aslinya.",
-      aboutP2: "Sebelum dibilang siap, tiap proyek dites dulu di hardware asli atau emulator yang akurat. Nggak cuma modal savestate \u2014 harus lolos boot dari awal juga. Progresnya dibuka apa adanya, satu build demi satu build.",
-      aboutP3: "Di halaman ini kamu bisa lihat status tiap proyek, catatan update-nya, dan \u2014 kalau build-nya udah lolos \u2014 link unduh patch-nya.",
+      aboutP2: "Sebelum dibilang siap, tiap proyek dites dulu di hardware asli atau emulator yang akurat. Nggak cuma modal savestate, harus lolos boot dari awal juga. Progresnya dibuka apa adanya, satu build demi satu build.",
+      aboutP3: "Di halaman ini kamu bisa lihat status tiap proyek dan catatan update-nya. Kalau build-nya udah lolos, link unduh patch-nya juga muncul di sini.",
       supportH3: "Dukung proyek ini",
       supportP: "Patch-nya gratis terus, nggak bakal dipungut biaya. Kalau ada game di sini yang bikin kamu senang main lagi, traktir kopi buat bantu biaya hardware buat ngetes, hosting, dan begadang ngoprek hex editor juga boleh banget.",
-      kofiBtn: "Ko-fi \u2014 Segera",
+      kofiBtn: "Ko-fi: segera",
       supportNote: "Link dukungannya dibuka bareng rilis publik pertama.",
-      disclaimer: "<b>Catatan.</b> Revival Project by Val ini proyek fans, bukan resmi, nggak cari untung, dan nggak ada hubungan sama publisher atau pemegang hak aslinya. Semua judul game dan merek dagang punya pemiliknya masing-masing. Yang dibagikan di sini cuma <b>file patch xdelta, gratis</b>, tanpa data game di dalamnya \u2014 <b>nggak ada ROM atau ISO</b>. Jadi kamu tetap harus punya copy game-nya sendiri yang legal. Kalau suka sama gamenya, dukung juga kreator aslinya kalau bisa ya.",
+      disclaimer: "<b>Catatan.</b> Revival Project by Val ini proyek fans, bukan resmi, nggak cari untung, dan nggak ada hubungan sama publisher atau pemegang hak aslinya. Semua judul game dan merek dagang punya pemiliknya masing-masing. Yang dibagikan di sini cuma <b>file patch xdelta, gratis</b>, tanpa data game di dalamnya. <b>Nggak ada ROM atau ISO.</b> Jadi kamu tetap harus punya copy game-nya sendiri yang legal. Kalau suka sama gamenya, dukung juga kreator aslinya kalau bisa ya.",
       footTagline: "Patch bahasa Inggris &amp; mod QoL buatan fans \u00b7 Patch by Val",
       stageLabel: "Progres", detailsBtn: "Lihat detail",
       showing: function(a,b){ return "Menampilkan <b>"+a+"</b> dari <b>"+b+"</b> proyek"; },
       changelogH: "Catatan update", installH: "Cara pasang", patchDownload: "Unduh patch",
-      patchNoteSuffix: " Patch-nya gratis dan cuma file xdelta aja \u2014 game aslinya siapin sendiri ya, di sini nggak ada ROM.",
-      dlReady: "Unduh \u2014 Segera", dlTesting: "Unduh \u2014 Lagi dites", dlProgress: "Unduh \u2014 Lagi dikerjakan",
+      patchNoteSuffix: " Patch-nya gratis dan cuma file xdelta aja. Game aslinya siapin sendiri ya, di sini nggak ada ROM.",
+      dlReady: "Unduh: segera", dlTesting: "Unduh: lagi dites", dlProgress: "Unduh: lagi dikerjakan",
       dlDefault: "Unduh patch",
       selectedLabel: "\u25B6 DIPILIH", placeholderCap: "SCREENSHOT SEMENTARA",
-      featuredTag: "SCREENSHOT QoL \u2014 WORLD MAP",
+      featuredTag: "SCREENSHOT QoL: WORLD MAP",
+      featuredAlt: "Screenshot QoL Guardian\u2019s Crusade: world map lengkap sama nama tempatnya",
       progressAria: "Progres: "
     }
   };
@@ -953,7 +922,7 @@
     "guardians-crusade": {
       kind: "Mod QoL", stage: "Build QoL lagi dites",
       desc: "Versi Guardian\u2019s Crusade yang lebih nyaman dimainin sekarang: fast travel ke 22 inn, Living Toy udah dikelompokin, world map ada nama tempatnya plus cone di minimap, chest ada penandanya, dan perasaan Baby bisa kamu pantau lewat meter Love / Fear.",
-      long: "Guardian\u2019s Crusade itu game bagus yang dulu kurang dapet perhatian. Mod QoL ini nggak ngubah isi gamenya, cuma nambahin hal-hal yang bikin main di zaman sekarang lebih nyaman: fast travel ke 22 inn, Living Toy dikelompokin per kategori dengan glow halus di spot tersembunyi, world map lengkap sama nama tempat dan cone di minimap, penanda chest, plus HUD Baby buat mantau Love dan Fear-nya. Build QoL-nya sekarang lagi dites, dan baru dirilis kalau udah lolos dites beneran \u2014 bukan cuma modal savestate.",
+      long: "Guardian\u2019s Crusade itu game bagus yang dulu kurang dapet perhatian. Mod QoL ini nggak ngubah isi gamenya, cuma nambahin hal-hal yang bikin main di zaman sekarang lebih nyaman: fast travel ke 22 inn, Living Toy dikelompokin per kategori dengan glow halus di spot tersembunyi, world map lengkap sama nama tempat dan cone di minimap, penanda chest, plus HUD Baby buat mantau Love dan Fear-nya. Build QoL-nya sekarang lagi dites, dan baru dirilis kalau udah lolos dites beneran, bukan cuma modal savestate.",
       caps: ["QoL \u00b7 Fast travel antar inn","QoL \u00b7 Living Toy udah dikelompokin","QoL \u00b7 World map ada nama tempatnya","QoL \u00b7 HUD Baby & minimap","QoL \u00b7 Chest kebuka, ada penandanya","QoL \u00b7 Chest isi Living Toy nyala halus"],
       changelog: [
         ["Build QoL","Fast travel, world map, dan cone di minimap udah dicek dari boot awal. Sekarang lagi dites lebih lanjut."],
@@ -965,10 +934,10 @@
         "Pasang patch xdelta-nya ke file .bin pakai Delta Patcher atau xdelta3.",
         "Mainin hasil patch-nya di emulator favoritmu atau di hardware asli. Sesi pertama mulai dari boot awal dulu ya, jangan langsung load savestate lama."
       ],
-      downloadNote: "Lagi dites \u2014 patch xdelta-nya bakal muncul di sini kalau udah lolos QA."
+      downloadNote: "Lagi dites. Patch xdelta-nya bakal muncul di sini kalau udah lolos QA."
     },
     "tomarunner": {
-      title: "Tomarunner \u2014 Patch Bahasa Inggris",
+      title: "Tomarunner: Patch Bahasa Inggris",
       kind: "Terjemahan fans", stage: "Sudah rilis \u00b7 v1.0",
       desc: "Game runner PS1 yang serba ngebut ini sekarang udah full bahasa Inggris. Versi 1.0 udah bisa diunduh, gratis, formatnya patch xdelta.",
       long: "Game-nya kecil, tapi teksnya nyebar di mana-mana dan kadang nyempil di tempat yang nggak kepikiran. Versi 1.0 udah rilis: unduh patch xdelta di bawah, terus pasang ke copy versi Jepang aslinya punyamu.",
@@ -981,14 +950,14 @@
         "Pasang patch xdelta-nya ke file .bin pakai Delta Patcher atau xdelta3.",
         "Mainin hasil patch-nya di emulator favoritmu atau di hardware asli."
       ],
-      downloadNote: "Sudah rilis \u2014 v1.0.",
+      downloadNote: "Sudah rilis, v1.0.",
       downloadLabel: "Unduh v1.0 (.zip)"
     },
     "reco-love": {
-      title: "Reco Love: Blue Ocean / Gold Beach \u2014 Patch Bahasa Inggris",
+      title: "Reco Love: Blue Ocean / Gold Beach, Patch Bahasa Inggris",
       kind: "Terjemahan fans", stage: "Gold Beach lolos dites di hardware \u00b7 cek terakhir",
       desc: "Patch bahasa Inggris buat dua game Reco Love di PS Vita, Blue Ocean dan Gold Beach. Basisnya dari terjemahan komunitas, terus dilanjutin dengan dialog baru, perbaikan, dan DLC yang ikut diterjemahin. Gold Beach udah bisa jalan dan dimainin di Vita asli.",
-      long: "Dua-duanya digarap, tapi Gold Beach yang paling jauh progresnya. Basis bahasa Inggrisnya dari komunitas, bagian dialog yang masih kosong diterjemahin sendiri, tampilan pilihannya diperbaiki, DLC-nya juga diterjemahin. Patch Gold Beach udah lolos dites di Vita asli; tinggal beberapa cek terakhir \u2014 termasuk benerin gauge dan layar Free Reco yang belum beres \u2014 sebelum dibuka buat publik.",
+      long: "Dua-duanya digarap, tapi Gold Beach yang paling jauh progresnya. Basis bahasa Inggrisnya dari komunitas, bagian dialog yang masih kosong diterjemahin sendiri, tampilan pilihannya diperbaiki, DLC-nya juga diterjemahin. Patch Gold Beach udah lolos dites di Vita asli; tinggal beberapa cek terakhir (termasuk benerin gauge dan layar Free Reco yang belum beres) sebelum dibuka buat publik.",
       changelog: [
         ["Build sekarang","Perbaikan tampilan pilihan dan DLC-nya udah beres, sekarang lagi dites di hardware."],
         ["Basis bahasa Inggrisnya","Dari terjemahan komunitas, dilanjutin dialog baru yang disesuaikan sama kotak teks aslinya."]
@@ -996,12 +965,12 @@
       install: [
         "Siapin copy Reco Love: Blue Ocean atau Gold Beach (Gold Beach: PCSG00782) punyamu sendiri, di Vita CFW atau di Vita3K.",
         "Pasang file patch-nya lewat rePatch / folder mod di emulator, ikutin detailnya di catatan rilis.",
-        "Jalanin gamenya \u2014 logo judul Jepangnya tetap dipertahankan, sisanya udah bahasa Inggris."
+        "Jalanin gamenya. Logo judul Jepangnya tetap dipertahankan, sisanya udah bahasa Inggris."
       ],
-      downloadNote: "Lagi dites \u2014 link unduhnya dibuka habis cek hardware terakhir beres."
+      downloadNote: "Lagi dites. Link unduhnya dibuka habis cek hardware terakhir beres."
     },
     "dream-c-club": {
-      title: "Dream C Club Zero Portable \u2014 Patch Bahasa Inggris",
+      title: "Dream C Club Zero Portable: Patch Bahasa Inggris",
       kind: "Terjemahan fans", stage: "v4.0.1 \u00b7 Udah dites di hardware",
       desc: "Terjemahan bahasa Inggris dari nol buat game sim hostess club di PS Vita ini, termasuk 84 DLC-nya sekalian. Udah terbukti jalan di Vita asli.",
       long: "Diterjemahin dari nol buat basis game v1.04: cerita, menu, kerja part-time, karaoke, sampai semua DLC-nya. Versi 4.0.1 udah dites dan jalan di Vita asli.",
@@ -1015,10 +984,10 @@
         "Pasang patch-nya lewat rePatch / folder mod di emulator, ikutin catatan rilis buat urutan pasang DLC-nya.",
         "Tinggal jalanin, club-nya udah bahasa Inggris."
       ],
-      downloadNote: "Udah siap \u2014 link unduh publiknya dibuka bareng launching situs ini."
+      downloadNote: "Udah siap. Link unduh publiknya dibuka bareng launching situs ini."
     },
     "saekano": {
-      title: "Saekano: Blessing Flowers \u2014 Patch Bahasa Inggris",
+      title: "Saekano: Blessing Flowers, Patch Bahasa Inggris",
       kind: "Terjemahan fans", stage: "Lagi ngetes font",
       desc: "Visual novel Saekano di PS Vita, sekarang bahasa Inggris. Patch-nya udah bisa boot dan masuk game di hardware asli; tinggal milih font final biar teksnya rapi dan nggak kepotong.",
       long: "Patch bahasa Inggris dari nol yang udah bisa boot sampai masuk game di Vita asli. Sisa kerjaannya tinggal urusan font: dua pilihan lagi dibandingin langsung di perangkat, biar dialognya nggak kepotong dan tampilannya tetap enak dibaca.",
@@ -1031,7 +1000,7 @@
         "Pasang patch-nya lewat rePatch / folder mod di emulator, ikutin detailnya di catatan rilis.",
         "Jalanin gamenya, tinggal baca pakai bahasa Inggris."
       ],
-      downloadNote: "Lagi dites \u2014 link unduhnya dibuka kalau font finalnya udah dipilih."
+      downloadNote: "Lagi dites. Link unduhnya dibuka kalau font finalnya udah dipilih."
     }
   };
 
@@ -1062,7 +1031,7 @@
 
   function cardHTML(p){
     var st = STATUS[p.status];
-    return '<article class="card'+(p.id===selectedId ? " selected" : "")+'" data-id="'+p.id+'" data-selected-label="'+esc(t("selectedLabel"))+'">'
+    return '<article class="card'+(p.id===selectedId ? " selected" : "")+'" data-id="'+p.id+'" data-status="'+p.status+'" data-selected-label="'+esc(t("selectedLabel"))+'">'
       + '<div class="cart-top" aria-hidden="true"></div>'
       + '<div class="cart-label">'
       +   '<div class="meta-row"><span class="plat">'+esc(p.platform)+'</span>'
@@ -1091,8 +1060,9 @@
     var shots = p.scenes.map(function(s, i){
       var capsId = lang === "id" && PROJECT_ID[p.id] ? PROJECT_ID[p.id].caps : null;
       var cap = (capsId && capsId[i]) || s[3] || t("placeholderCap");
-      return '<div class="shot" role="img" aria-label="'+esc(cap)+' \u2014 '+esc(loc(p,"title"))+'">'
-        + (s[4] ? '<img class="shot-img" src="'+s[4]+'" alt="" loading="lazy" />' : scene(s[0], s[1], s[2]))
+      var dims = i < 3 ? ' width="800" height="604"' : ' width="512" height="384"';
+      return '<div class="shot">'
+        + (s[4] ? '<img class="shot-img" src="'+s[4]+'" alt="'+esc(cap)+'" loading="lazy"'+dims+' />' : scene(s[0], s[1], s[2]))
         + '<span class="shot-tag">'+esc(cap)+'</span></div>';
     }).join("");
     var log = loc(p,"changelog").map(function(c){
@@ -1104,7 +1074,7 @@
                 : t("dlProgress");
     var dlButton = p.downloadUrl
       ? '<a class="btn solid" href="'+p.downloadUrl+'">'+esc(loc(p,"downloadLabel") || t("dlDefault"))+'</a>'
-      : '<button class="btn disabled" type="button" disabled aria-disabled="true">'+dlLabel+'</button>';
+      : '<p class="dl-status">'+dlLabel+'</p>';
     detail.innerHTML =
         '<div class="detail-head">'
       +   '<div class="meta-row"><span class="plat">'+esc(p.platform)+'</span>'
@@ -1132,7 +1102,8 @@
     renderGrid();
     renderDetail(p);
     if(scroll){
-      detail.scrollIntoView({ behavior: "smooth", block: "start" });
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      detail.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
   }
 
@@ -1158,7 +1129,7 @@
   var feat = document.querySelector('[data-scene="guardian"]');
   function renderFeatured(){
     if(feat){
-      feat.innerHTML = '<img class="shot-img" src="'+GUARDIAN_SHOTS[2]+'" alt="" />'
+      feat.innerHTML = '<img class="shot-img" src="'+GUARDIAN_SHOTS[2]+'" alt="'+esc(t("featuredAlt"))+'" width="800" height="604" fetchpriority="high" />'
         + '<span class="shot-tag">'+esc(t("featuredTag"))+'</span>';
     }
   }
