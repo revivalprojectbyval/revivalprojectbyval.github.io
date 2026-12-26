@@ -369,6 +369,8 @@
   .support{text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--pink-tint); border-color:var(--pink)}
   .support .cup{margin-bottom:8px}
   .support .support-soon{font-family:"VT323",monospace; font-size:19px; letter-spacing:.08em; color:var(--sage-deep); margin-top:14px}
+  .support-links{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center; margin-top:16px}
+  .support-links .support-soon{margin:0}
 
   /* ---------- footer ---------- */
   footer{margin-top:68px; background:linear-gradient(180deg,rgba(10,26,46,.75),rgba(6,13,24,.9))}
@@ -595,8 +597,11 @@
           The patches stay free either way. If one of these games made your
           week, a coffee helps cover testing hardware and hosting.
         </p>
-        <p class="support-soon" data-i18n="kofiBtn">Ko-fi: coming soon</p>
-        <p style="font-size:13px;color:var(--muted);margin-top:10px" data-i18n="supportNote">The support link opens with the first public release.</p>
+        <div class="support-links">
+          <a class="btn solid" href="https://teer.id/faldy_faried" target="_blank" rel="noopener" data-i18n="trakteerBtn">Support on Trakteer</a>
+          <p class="support-soon" data-i18n="kofiBtn">Ko-fi: coming soon</p>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px" data-i18n="supportNote">Trakteer is live now; Ko-fi opens later.</p>
       </div>
     </div>
   </section>
@@ -850,8 +855,9 @@
       aboutP3: "This page lists each project\u2019s status and changelog. When a build passes testing, its patch download appears here too.",
       supportH3: "Support the project",
       supportP: "The patches stay free either way. If one of these games made your week, a coffee helps cover testing hardware and hosting.",
+      trakteerBtn: "Support on Trakteer",
       kofiBtn: "Ko-fi: coming soon",
-      supportNote: "The support link opens with the first public release.",
+      supportNote: "Trakteer is live now; Ko-fi opens later.",
       disclaimer: "<b>Disclaimer.</b> Revival Project by Val is an unofficial, non-commercial fan effort and is not affiliated with or endorsed by the original publishers or rights holders. All game titles and trademarks belong to their respective owners. Patches are distributed <b>free of charge</b> as <b>xdelta files only</b> and contain no copyrighted game data. <b>No ROMs or ISOs are provided.</b> You must supply your own legally obtained copy of each game. If you enjoy a revived title, please support the original creators where you can.",
       footTagline: "Unofficial fan translations and QoL mods \u00b7 Patch by Val",
       stageLabel: "Stage", detailsBtn: "Details",
@@ -900,8 +906,9 @@
       aboutP3: "Di halaman ini kamu bisa lihat status tiap proyek dan catatan update-nya. Kalau build-nya udah lolos, link unduh patch-nya juga muncul di sini.",
       supportH3: "Dukung proyek ini",
       supportP: "Patch-nya gratis terus, nggak bakal dipungut biaya. Kalau ada game di sini yang bikin kamu senang main lagi, traktir kopi buat bantu biaya hardware buat ngetes, hosting, dan begadang ngoprek hex editor juga boleh banget.",
+      trakteerBtn: "Dukung lewat Trakteer",
       kofiBtn: "Ko-fi: segera",
-      supportNote: "Link dukungannya dibuka bareng rilis publik pertama.",
+      supportNote: "Trakteer-nya sudah bisa dipakai sekarang, Ko-fi menyusul.",
       disclaimer: "<b>Catatan.</b> Revival Project by Val ini proyek fans, bukan resmi, nggak cari untung, dan nggak ada hubungan sama publisher atau pemegang hak aslinya. Semua judul game dan merek dagang punya pemiliknya masing-masing. Yang dibagikan di sini cuma <b>file patch xdelta, gratis</b>, tanpa data game di dalamnya. <b>Nggak ada ROM atau ISO.</b> Jadi kamu tetap harus punya copy game-nya sendiri yang legal. Kalau suka sama gamenya, dukung juga kreator aslinya kalau bisa ya.",
       footTagline: "Patch bahasa Inggris &amp; mod QoL buatan fans \u00b7 Patch by Val",
       stageLabel: "Progres", detailsBtn: "Lihat detail",
