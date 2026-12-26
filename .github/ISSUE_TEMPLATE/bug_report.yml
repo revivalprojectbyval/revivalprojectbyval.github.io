@@ -1,0 +1,63 @@
+name: "Bug report / Lapor bug"
+description: "Report a bug in a Revival Project by Val patch / Laporkan bug di patch Revival Project by Val"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! You can write in English or Bahasa Indonesia.
+        Terima kasih sudah melapor! Boleh tulis dalam Bahasa Indonesia atau English.
+        Please do not upload game ROMs/ISOs or copyrighted game files.
+        Jangan upload ROM/ISO atau file game berhak cipta ya.
+  - type: dropdown
+    id: project
+    attributes:
+      label: "Project / Proyek"
+      options:
+        - "Guardian's Crusade: QoL"
+        - "Tomarunner: English Patch"
+        - "Reco Love: Blue Ocean / Gold Beach"
+        - "Dream C Club Zero Portable"
+        - "Saekano: Blessing Flowers"
+        - "Website"
+        - "Other / Lainnya"
+    validations:
+      required: true
+  - type: input
+    id: patch-version
+    attributes:
+      label: "Patch version / Versi patch"
+      description: "Example / Contoh: QoL v1.8, Tomarunner v1.0"
+      placeholder: "v1.0"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: "Emulator or hardware / Emulator atau hardware"
+      description: "Example / Contoh: DuckStation, ePSXe, PS Vita (firmware + rePatch), Vita3K, real PS1"
+      placeholder: "DuckStation / PS Vita"
+    validations:
+      required: true
+  - type: textarea
+    id: bug
+    attributes:
+      label: "What happened? / Bug-nya apa?"
+      description: "Describe the bug. Where in the game does it happen? / Jelaskan bug-nya. Di bagian mana game-nya terjadi?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce / Langkah memunculkan lagi"
+      description: "1. ... 2. ... 3. ... — Does it happen every time, or only sometimes? / Selalu terjadi, atau kadang-kadang saja?"
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: "Screenshot / save file"
+      description: "Drag a screenshot here if you have one. A save file / memory card near the bug helps a lot. / Seret screenshot ke sini kalau ada. Save file / memory card dekat lokasi bug sangat membantu."
+    validations:
+      required: false
